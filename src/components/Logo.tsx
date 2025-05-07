@@ -4,7 +4,7 @@ const Logo = ({ size = "lg" }: { size?: "lg" | "sm" }) => {
 	return (
 		<Link
 			href="/"
-			className={`xl font-semibold
+			className={`xl font-semibold text-primary
                  ${size === "lg" && "text-2xl"}
                  ${size === "sm" && "text-xl"}
             `}
