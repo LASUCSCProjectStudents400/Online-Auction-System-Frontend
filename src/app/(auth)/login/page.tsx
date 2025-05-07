@@ -13,6 +13,8 @@ import toast from "react-hot-toast";
 import { APILogin } from "@/http";
 import { Login } from "@/types/auth.types";
 import MiniSpinner from "@/ui/MiniSpinner";
+import { setCookie } from "cookies-next";
+import { TOKEN_COOKIE_CONFIG } from "@/lib/token";
 
 const LoginPage = () => {
 	const [showPassword, setShowPassword] = useState(true);
@@ -22,8 +24,10 @@ const LoginPage = () => {
 
 	const { mutate: login, isPending: isLoggingIn } = useMutation({
 		mutationFn: APILogin,
-		onSuccess: () => {
+		onSuccess: (data: { status: string; token: string }) => {
+			setCookie("token", data.token, { ...TOKEN_COOKIE_CONFIG });
 			toast.success("Login successful");
+
 			router.push("/");
 		},
 		onError: (err: AxiosError) => {
@@ -57,11 +61,11 @@ const LoginPage = () => {
 							required: "Email is required",
 							pattern: /^\S+@\S+$/i,
 						})}
-						className="border px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-black focus-within:outline-none"
+						className="border-2 rounded-md px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
 						placeholder="Email"
 					/>
 					{errors.email && <span className="text-red-500 text-sm">{errors.email.message}</span>}
-					<div className="border flex items-center focus-within:border-black">
+					<div className="border-2 rounded-md flex items-center focus-within:border-primary">
 						<input
 							type={showPassword ? "password" : "text"}
 							id="password"
@@ -72,7 +76,7 @@ const LoginPage = () => {
 									message: "Password must be at least 8 characters",
 								},
 							})}
-							className="px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-black focus-within:outline-none"
+							className="px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
 							placeholder="Password"
 						/>
 						<span onClick={() => setShowPassword((show) => !show)} className="px-3 cursor-pointer">
@@ -95,11 +99,12 @@ const LoginPage = () => {
 					</div>
 
 					<button
-						className={`bg-black text-white py-3 font-semibold flex items-center justify-center ${
+						className={`bg-primary text-white py-3 font-semibold flex items-center justify-center space-x-2 ${
 							isLoggingIn && "cursor-not-allowed"
 						}`}
 					>
-						{isLoggingIn ? <MiniSpinner /> : "Login"}
+						<span>Login</span>
+						{isLoggingIn && <MiniSpinner />}
 					</button>
 				</form>
 			</div>
