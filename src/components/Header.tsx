@@ -1,0 +1,114 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import Logo from "@/components/Logo";
+
+import { HiOutlineMenuAlt3 } from "react-icons/hi";
+import { FaArrowLeft } from "react-icons/fa6";
+
+const Header = () => {
+	const [, setIsActive] = React.useState(0);
+	const [showNav, setShowNav] = React.useState(false);
+	const pathname = usePathname();
+
+	const navContent = [
+		{ title: "Home", href: "/" },
+		{ title: "Auctions", href: "/auctions" },
+		{ title: "Categories", href: "/categories" },
+		{ title: "Bid History", href: "/bid-history" },
+	];
+
+	function handleClick(index: number) {
+		setIsActive(index);
+		setShowNav(false);
+	}
+
+	return (
+		<header className="flex items-center justify-between gap-2 my-5 lg:mx-20 md:mx-10 mx-5 sticky top-1 z-50 bg-white/90 p-5 border rounded-lg">
+			<Logo />
+
+			{/* ============ Large Screen Menu ============ */}
+			<nav className="sm:block hidden">
+				<ul className="flex space-x-7 font-medium">
+					{navContent.map((value, i) => {
+						return (
+							<li
+								key={value.title}
+								onClick={() => handleClick(i)}
+								className={`${
+									pathname === value.href
+										? "text-primary after:contents after:absolute after:-bottom-2 after:left-1/2 after:bg-primary after:h-[5px] after:rounded-full after:w-[5px]"
+										: ""
+								} relative`}
+							>
+								<Link
+									href={value.href}
+									className={`${pathname === value.href ? "text-primary" : ""} flex items-center p-1`}
+								>
+									{value.title}
+								</Link>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
+
+			{/* =========== Mobile Menu ============ */}
+			<nav
+				className={`${
+					showNav ? "left-0" : "-left-full"
+				} flex flex-col bg-blue-100 h-screen w-full p-5 fixed top-0 z-30 transition-all duration-300 ease-in-out sm:hidden`}
+			>
+				<div className="w-full mb-20 mt-2 flex items-center justify-between">
+					<Logo />
+					<FaArrowLeft size={25} onClick={() => setShowNav(false)} className="text-primary" />
+				</div>
+
+				<ul>
+					{navContent.map((value, i) => {
+						return (
+							<li
+								key={value.title}
+								onClick={() => handleClick(i)}
+								className={`${
+									pathname === value.href && "text-primary"
+								} w-full mb-5 relative hover:bg-primary font-medium text-lg border-b border-b-blue-200`}
+							>
+								<Link href={value.href} className="flex items-center px-3 py-1.5">
+									{value.title}
+								</Link>
+							</li>
+						);
+					})}
+				</ul>
+				<div className="flex flex-col w-full gap-y-3 mt-auto text-center text-lg">
+					<Link href="/login" className="w-full text-primary py-3 font-medium">
+						Login
+					</Link>
+
+					<Link href="/signup" className="py-3 w-full bg-primary rounded-md text-white">
+						Sign Up
+					</Link>
+				</div>
+			</nav>
+
+			{/* Menu Icon */}
+			{!showNav && (
+				<HiOutlineMenuAlt3
+					className="sm:hidden cursor-pointer text-primary"
+					size={30}
+					onClick={() => setShowNav(true)}
+				/>
+			)}
+
+			<Link href="/login" className="hover:text-primary hidden sm:block">
+				Login
+			</Link>
+		</header>
+	);
+};
+
+export default Header;
