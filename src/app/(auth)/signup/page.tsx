@@ -16,25 +16,29 @@ import { APISignup } from "@/http";
 
 const SignupPage = () => {
 	const [showPassword, setShowPassword] = useState(true);
-	const { register, handleSubmit, formState } = useForm<Signup>();
+	const { register, handleSubmit, formState, reset } = useForm<Signup>();
 	const { errors } = formState;
 	const router = useRouter();
 
 	const { mutate: signup, isPending: isSigningUp } = useMutation({
 		mutationFn: APISignup,
-		onSuccess: () => {
-			toast.success("Signup successful");
-			router.push("/");
+		onSuccess: (data: { status: string; message: string }) => {
+			toast.success(data.message);
+			router.push("/verify-email");
 		},
 		onError: (err: AxiosError) => {
 			const errorMessage = (err.response?.data as { message: string }).message;
 			toast.error(errorMessage);
+		},
+		onSettled: () => {
+			reset();
 		},
 	});
 
 	const onSubmit = (data: Signup) => {
 		signup(data);
 	};
+
 	return (
 		<AuthLayout>
 			<div className="w-[30rem]">
@@ -53,7 +57,7 @@ const SignupPage = () => {
 						type="text"
 						id="name"
 						{...register("name", { required: "Full name is required" })}
-						className="border px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-black focus-within:outline-none"
+						className="border-2 rounded-md px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
 						placeholder="Full Name"
 					/>
 					{errors.name && <span className="text-red-500 text-sm">{errors.name.message}</span>}
@@ -65,12 +69,21 @@ const SignupPage = () => {
 							required: "Email is required",
 							pattern: /^\S+@\S+$/i,
 						})}
-						className="border px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-black focus-within:outline-none"
+						className="border-2 rounded-md px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
 						placeholder="Email"
 					/>
 					{errors.email && <span className="text-red-500 text-sm">{errors.email.message}</span>}
 
-					<div className="border flex items-center focus-within:border-black">
+					<input
+						type="tel"
+						id="phone"
+						{...register("phone")}
+						className="border-2 rounded-md px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
+						placeholder="Phone Number"
+					/>
+					{errors.phone && <span className="text-red-500 text-sm">{errors.phone.message}</span>}
+
+					<div className="border-2 rounded-md flex items-center focus-within:border-primary">
 						<input
 							type={showPassword ? "password" : "text"}
 							id="password"
@@ -81,7 +94,7 @@ const SignupPage = () => {
 									message: "Password must be at least 8 characters",
 								},
 							})}
-							className="px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-black focus-within:outline-none"
+							className="px-2 py-3 w-full placeholder:text-gray-600 focus-within:border-primary focus-within:outline-none"
 							placeholder="Password"
 						/>
 						<span onClick={() => setShowPassword((show) => !show)} className="px-3 cursor-pointer">
@@ -100,12 +113,14 @@ const SignupPage = () => {
 							<span className="font-semibold"> Terms of Use</span>
 						</label>
 					</div>
+
 					<button
-						className={`bg-black text-white py-3 font-semibold flex items-center justify-center ${
+						className={`bg-primary text-white py-3 font-semibold flex items-center justify-center space-x-2 ${
 							isSigningUp && "cursor-not-allowed"
 						}`}
 					>
-						{isSigningUp ? <MiniSpinner /> : "Sign Up"}
+						<span>Login</span>
+						{isSigningUp && <MiniSpinner />}
 					</button>
 				</form>
 			</div>
