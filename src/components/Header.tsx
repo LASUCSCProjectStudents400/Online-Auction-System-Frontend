@@ -27,12 +27,12 @@ const Header = () => {
 	}
 
 	return (
-		<header className="flex items-center justify-between gap-2 my-5 lg:mx-20 md:mx-10 mx-5 sticky top-1 z-50 bg-white/90 p-5 border rounded-lg">
+		<header className="flex items-center justify-between gap-2 lg:mx-20 md:mx-10 mx-5 sticky top-5 z-50 bg-white/90 p-5 border rounded-lg">
 			<Logo />
 
 			{/* ============ Large Screen Menu ============ */}
 			<nav className="sm:block hidden">
-				<ul className="flex space-x-7 font-medium">
+				<ul className="flex space-x-7 font-semibold text-lg">
 					{navContent.map((value, i) => {
 						return (
 							<li
@@ -104,7 +104,7 @@ const Header = () => {
 				/>
 			)}
 
-			<Link href="/login" className="hover:text-primary hidden sm:block">
+			<Link href="/login" className="hover:text-primary hidden sm:block font-semibold">
 				Login
 			</Link>
 		</header>
