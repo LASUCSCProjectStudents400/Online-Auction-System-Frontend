@@ -3,3 +3,6 @@ import $http from "./xhr";
 
 export const APILogin = async (data: Login) => await $http.post("/v1/users/login", data).then((res) => res.data);
 export const APISignup = async (data: Signup) => await $http.post("/v1/users/signup", data).then((res) => res.data);
+
+// Auctions
+export const APIGetAuctions = async () => await $http.get("/v1/auctions").then((res) => res.data);
