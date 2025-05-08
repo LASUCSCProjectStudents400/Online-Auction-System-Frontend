@@ -2,7 +2,6 @@ import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 import { deleteCookie, getCookie } from "cookies-next";
 import { JwtPayload, jwtDecode } from "jwt-decode";
 import toast from "react-hot-toast";
-import Router from "next/router";
 
 const baseURL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
@@ -12,6 +11,13 @@ export const config: AxiosRequestConfig = {
 	headers: {
 		"Content-Type": "application/json",
 	},
+};
+
+const navigate = () => {
+	// Check if window exists to ensure we're on the client side
+	if (typeof window !== "undefined") {
+		window.location.href = "/login";
+	}
 };
 
 // Create new axios instance
@@ -28,7 +34,7 @@ $http.interceptors.request.use(async (config) => {
 			deleteCookie("token");
 			toast.error("Session expired. Please login again.");
 
-			Router.push("/login");
+			navigate();
 			throw new axios.Cancel("Session expired. Redirecting to login.");
 		}
 
