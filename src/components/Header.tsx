@@ -27,7 +27,7 @@ const Header = () => {
 	}
 
 	return (
-		<header className="flex items-center justify-between gap-2 lg:mx-20 md:mx-10 mx-5 sticky top-5 z-50 bg-white/90 p-5 border rounded-lg">
+		<header className="flex items-center justify-between gap-2 lg:mx-20 md:mx-10 mx-5 sticky top-5 z-50 bg-blue-100/90 p-5 border rounded-lg">
 			<Logo />
 
 			{/* ============ Large Screen Menu ============ */}
@@ -64,7 +64,7 @@ const Header = () => {
 			>
 				<div className="w-full mb-20 mt-2 flex items-center justify-between">
 					<Logo />
-					<FaArrowLeft size={25} onClick={() => setShowNav(false)} className="text-primary" />
+					<FaArrowLeft size={25} onClick={() => setShowNav(false)} className="text-primary cursor-pointer" />
 				</div>
 
 				<ul>
@@ -75,7 +75,7 @@ const Header = () => {
 								onClick={() => handleClick(i)}
 								className={`${
 									pathname === value.href && "text-primary"
-								} w-full mb-5 relative hover:bg-primary font-medium text-lg border-b border-b-blue-200`}
+								} w-full mb-5 relative hover:text-primary font-medium text-lg border-b border-b-blue-200`}
 							>
 								<Link href={value.href} className="flex items-center px-3 py-1.5">
 									{value.title}
