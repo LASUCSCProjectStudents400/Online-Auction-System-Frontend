@@ -12,14 +12,18 @@ const Products = () => {
 
 	return (
 		<div className="lg:px-20 md:px-10 px-5 mt-10">
-			<div className="flex items-center justify-between mb-10">
+			<div className="flex items-center justify-between space-x-2 mb-10">
 				<div>
 					<h1 className="md:text-4xl text-3xl font-bold mb-2">Products</h1>
-					<p className="text-lg font-medium max-w-[30rem]">
+					<p className="md:text-lg font-medium max-w-[30rem]">
 						Browse our most sought-after auctions and make your collection richer and more remarkable.
 					</p>
 				</div>
-				<Link href="/auctions" className="border border-primary rounded-md py-2 px-5 text-primary font-medium">
+
+				<Link
+					href="/auctions"
+					className="border border-primary rounded-md py-2 px-5 text-primary font-medium text-center"
+				>
 					Browse All
 				</Link>
 			</div>
@@ -31,7 +35,7 @@ const Products = () => {
 
 			{/* Display skeleton cards while loading */}
 			{isLoadingAuctions && (
-				<div className="flex gap-8">
+				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4">
 					{[...Array(skeletonCount)].map((_, index) => (
 						<AuctionCardSkeleton key={index} />
 					))}
@@ -40,7 +44,7 @@ const Products = () => {
 
 			{/* Display actual auction cards when data is loaded */}
 			{!isLoadingAuctions && auctions?.data.auctions && (
-				<div className="flex gap-8">
+				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4">
 					{auctions.data.auctions.map((auction) => (
 						<AuctionCard key={auction.id} auction={auction} />
 					))}
