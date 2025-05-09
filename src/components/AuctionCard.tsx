@@ -10,7 +10,7 @@ const AuctionCard = ({ auction }: { auction: Auction }) => {
 	const timeRemaining = getTimeRemaining(auction.endTime);
 
 	return (
-		<div key={auction.id} className="w-[27rem] bg-white mt-10 rounded-lg overflow-hidden shadow-lg">
+		<div key={auction.id} className="w-full bg-white mt-10 rounded-lg overflow-hidden shadow-lg">
 			<div className="relative">
 				<Link href={`/auctions/${auction.id}`}>
 					<Image
@@ -38,7 +38,7 @@ const AuctionCard = ({ auction }: { auction: Auction }) => {
 				</Link>
 			</div>
 
-			<div className="px-5">
+			<div className="px-5 pb-3">
 				<h2 className="text-2xl font-semibold my-5">{auction.title}</h2>
 
 				<div className="flex items-center justify-between mb-5">
