@@ -1,7 +1,4 @@
 import { FaPaperPlane } from "react-icons/fa";
-// import GREEN_DESIGN from "../assets/images/green_design.png";
-// import Triangle from "../assets/images/triangle.png";
-// import HalfCircle from "../assets/images/half_circle.png";
 
 const Subscribe = () => {
 	return (
@@ -20,7 +17,7 @@ const Subscribe = () => {
 						<input
 							type="email"
 							placeholder="Enter Your Email Address"
-							className="focus-within:outline-none w-full pl-2"
+							className="focus-within:outline-none w-full pl-2 text-black"
 						/>
 						<button className="bg-blue-500 hover:bg-primary p-3 rounded-md">
 							<FaPaperPlane />
