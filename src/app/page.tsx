@@ -1,4 +1,5 @@
 import AvailableAuctions from "@/components/AvailableAuctions";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeMain from "@/components/HomeMain";
 import Products from "@/components/Products";
@@ -21,6 +22,7 @@ const HomePage = () => {
 			<Products />
 			<Subscribe />
 			<AvailableAuctions />
+			<Footer />
 		</div>
 	);
 };
