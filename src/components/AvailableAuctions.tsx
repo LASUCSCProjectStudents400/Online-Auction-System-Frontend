@@ -17,7 +17,7 @@ const AvailableAuctions = () => {
 						backgroundSize: "cover",
 						backgroundPosition: "center",
 					}}
-					className="row-span-3 md:col-span-2 col-span-3 rounded-lg md:p-5 p-2 flex flex-col md:justify-end justify-center md:items-start items-center space-y-5 md:text-start text-center"
+					className="row-span-3 md:col-span-2 col-span-3 md:rounded-3xl rounded-xl md:p-5 p-2 flex flex-col md:justify-end justify-center md:items-start items-center space-y-5 md:text-start text-center"
 				>
 					<p className="md:text-xl text-lg font-medium">Exploring the world, one adventure at a time.</p>
 					<Link href="/auctions" className="bg-primary rounded-md text-white px-5 py-2">
@@ -25,7 +25,7 @@ const AvailableAuctions = () => {
 					</Link>
 				</div>
 				<div
-					className="md:row-span-5 row-span-3 col-span-3 flex items-center justify-center rounded-lg md:p-5 p-2"
+					className="md:row-span-5 row-span-3 col-span-3 flex items-center justify-center md:rounded-3xl rounded-xl md:p-5 p-2"
 					style={{
 						background:
 							"linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/authLayout.jpg')",
@@ -44,7 +44,7 @@ const AvailableAuctions = () => {
 						backgroundSize: "cover",
 						backgroundPosition: "center",
 					}}
-					className="row-span-2 md:col-span-2 col-span-6 rounded-lg p-5 flex flex-col justify-end"
+					className="row-span-2 md:col-span-2 col-span-6 md:rounded-3xl rounded-xl p-5 flex flex-col justify-end"
 				>
 					<p className="text-lg font-medium">Available Auctions</p>
 					<h2 className="text-5xl font-bold">{auctionLength}</h2>
