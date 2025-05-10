@@ -6,3 +6,4 @@ export const APISignup = async (data: Signup) => await $http.post("/v1/users/sig
 
 // Auctions
 export const APIGetAuctions = async () => await $http.get("/v1/auctions").then((res) => res.data);
+export const APIGetAuctionById = async (id: string) => await $http.get(`/v1/auctions/${id}`).then((res) => res.data);
