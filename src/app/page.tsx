@@ -19,6 +19,7 @@ const HomePage = () => {
 				<Header />
 				<HomeMain />
 			</div>
+
 			<Products />
 			<Subscribe />
 			<AvailableAuctions />
