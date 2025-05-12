@@ -1,13 +1,12 @@
 import AvailableAuctions from "@/components/AvailableAuctions";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import CustomLayout from "@/components/CustomLayout";
 import HomeMain from "@/components/HomeMain";
 import Products from "@/components/Products";
 import Subscribe from "@/components/Subscribe";
 
 const HomePage = () => {
 	return (
-		<div>
+		<CustomLayout>
 			<div
 				style={{
 					background:
@@ -16,15 +15,13 @@ const HomePage = () => {
 					backgroundPosition: "center",
 				}}
 			>
-				<Header />
 				<HomeMain />
 			</div>
 
 			<Products />
 			<Subscribe />
 			<AvailableAuctions />
-			<Footer />
-		</div>
+		</CustomLayout>
 	);
 };
 
