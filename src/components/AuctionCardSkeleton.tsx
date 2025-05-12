@@ -2,7 +2,7 @@ import React from "react";
 
 const AuctionCardSkeleton = () => {
 	return (
-		<div className="w-[27rem] bg-white mt-10 rounded-lg overflow-hidden shadow-lg animate-pulse">
+		<div className="w-full bg-white mt-10 rounded-lg overflow-hidden shadow-lg animate-pulse">
 			{/* Image skeleton */}
 			<div className="relative">
 				<div className="w-full h-[15rem] bg-blue-100" />
