@@ -27,7 +27,7 @@ const Header = () => {
 	}
 
 	return (
-		<header className="flex items-center justify-between gap-2 lg:mx-20 md:mx-10 mx-5 sticky top-5 z-50 bg-blue-100/90 p-5 border rounded-lg">
+		<header className="flex items-center justify-between gap-2 fixed lg:w-[calc(100%-5rem)] md:w-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] -translate-x-1/2 left-1/2 top-5 z-50 bg-blue-100/90 p-5 border rounded-lg">
 			<Logo />
 
 			{/* ============ Large Screen Menu ============ */}
@@ -63,8 +63,8 @@ const Header = () => {
 			{/* =========== Mobile Menu ============ */}
 			<nav
 				className={`${
-					showNav ? "left-0" : "-left-full"
-				} flex flex-col bg-blue-100 h-screen w-full p-5 fixed top-0 z-30 transition-all duration-300 ease-in-out sm:hidden`}
+					showNav ? "-left-5" : "-left-[200%]"
+				} flex flex-col bg-blue-100 h-screen w-screen p-5 fixed -top-5 z-30 transition-all duration-300 ease-in-out sm:hidden`}
 			>
 				<div className="w-full mb-20 mt-2 flex items-center justify-between">
 					<Logo />
