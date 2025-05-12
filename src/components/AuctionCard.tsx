@@ -10,7 +10,7 @@ const AuctionCard = ({ auction }: { auction: Auction }) => {
 	const timeRemaining = getTimeRemaining(auction.endTime);
 
 	return (
-		<div key={auction.id} className="w-full bg-white mt-10 rounded-lg overflow-hidden shadow-lg">
+		<div key={auction.id} className="w-full bg-white rounded-lg overflow-hidden shadow-lg">
 			<div className="relative">
 				<Link href={`/auctions/${auction.id}`}>
 					<Image
