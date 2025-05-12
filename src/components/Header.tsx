@@ -39,14 +39,18 @@ const Header = () => {
 								key={value.title}
 								onClick={() => handleClick(i)}
 								className={`${
-									pathname === value.href
+									(pathname.includes(value.href) && value.href !== "/") || pathname === value.href
 										? "text-primary after:contents after:absolute after:-bottom-2 after:left-1/2 after:bg-primary after:h-[5px] after:rounded-full after:w-[5px]"
 										: ""
 								} relative`}
 							>
 								<Link
 									href={value.href}
-									className={`${pathname === value.href ? "text-primary" : ""} flex items-center p-1`}
+									className={`${
+										(pathname.includes(value.href) && value.href !== "/") || pathname === value.href
+											? "text-primary"
+											: ""
+									} flex items-center p-1`}
 								>
 									{value.title}
 								</Link>
