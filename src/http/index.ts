@@ -11,3 +11,6 @@ export const APIGetAuctionById = async (id: string) => await $http.get(`/v1/auct
 // Bids
 export const APIPlaceBid = async (auctionId: string, amount: number) =>
 	await $http.post(`/v1/bids/create`, { amount, auctionId }).then((res) => res.data);
+
+// Categories
+export const APIGetCategories = async () => await $http.get("/v1/categories").then((res) => res.data);
