@@ -31,7 +31,7 @@ const AuctionsPage = () => {
 
 				{/* Display actual auction cards when data is loaded */}
 				{!isLoadingAuctions && !auctionsError && auctions?.data.auctions && (
-					<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4">
+					<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4 pt-10">
 						{auctions.data.auctions.map((auction) => (
 							<AuctionCard key={auction.id} auction={auction} />
 						))}
