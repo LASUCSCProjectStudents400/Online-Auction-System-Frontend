@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en">
-			<body className={`${raleway.className} antialiased bg-blue-50 text-black`}>
+			<body className={`${raleway.className} antialiased bg-blue-50 text-black h-screen w-full`}>
 				<Providers>
 					<Toaster />
 					{children}
