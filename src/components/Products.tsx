@@ -22,7 +22,7 @@ const Products = () => {
 
 				<Link
 					href="/auctions"
-					className="border border-primary rounded-md py-2 px-5 text-primary font-medium text-center"
+					className="border border-primary hover:bg-primary hover:text-white rounded-md py-2 px-5 text-primary font-medium text-center"
 				>
 					Browse All
 				</Link>
@@ -44,7 +44,7 @@ const Products = () => {
 
 			{/* Display actual auction cards when data is loaded */}
 			{!isLoadingAuctions && auctions?.data.auctions && (
-				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4">
+				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4 pt-5">
 					{auctions.data.auctions.map((auction) => (
 						<AuctionCard key={auction.id} auction={auction} />
 					))}
