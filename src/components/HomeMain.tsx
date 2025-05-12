@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const HomeMain = () => {
 	return (
-		<div className="lg:px-20 md:px-10 px-5 mt-10 md:h-[calc(100vh-7rem)] py-20 flex flex-col items-center justify-center text-center">
+		<div className="lg:px-20 md:px-10 px-5 md:h-screen md:py-20 pt-32 py-20 md:pt-0 flex flex-col items-center justify-center text-center">
 			<p className="md:text-lg sm:text-sm text-xs text-primary font-medium bg-blue-100 w-fit py-2 px-4 rounded-md items-center">
 				Your Gateway to Rare Finds. Secure Your Wins.
 			</p>
