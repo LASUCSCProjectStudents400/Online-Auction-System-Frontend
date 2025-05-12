@@ -5,12 +5,28 @@ import Header from "@/components/Header";
 import { useAuctions } from "@/hooks/useAuction";
 import { currencyFormatter, getTimeRemaining } from "@/utils";
 import Spinner from "@/ui/Spinner";
+import Modal from "@/components/Modal";
+import { useForm } from "react-hook-form";
+import { useBid } from "@/hooks/useBid";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions(params.id);
 
 	const auctionData = auction?.data.auction;
 	const timeRemaining = getTimeRemaining(auctionData?.endTime as string);
+
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+		reset,
+	} = useForm<{ amount: number }>();
+
+	const { placeBid, isPlacingBid } = useBid({ reset });
+
+	const onSubmit = (data: { amount: number }) => {
+		placeBid({ auctionId: params.id, amount: +data.amount });
+	};
 
 	return (
 		<div>
@@ -54,7 +70,33 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 
 						<hr className="mt-5" />
 
-						<button className="w-full p-3 bg-primary text-white rounded-md">Place Bid</button>
+						<Modal
+							modalOpenTitle="Place Bid"
+							modalTitle="Place a Bid"
+							isLoading={isPlacingBid}
+							onSubmit={handleSubmit(onSubmit)}
+							modalBody={
+								<form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
+									<p className="text-lg font-semibold">
+										Current Price: {currencyFormatter(auctionData?.currentPrice as number)}
+									</p>
+
+									<input
+										type="number"
+										placeholder="Enter your bid amount"
+										className="border p-2 rounded-md focus-within:outline-primary"
+										{...register("amount", {
+											required: "Bid amount is required",
+											min: {
+												value: (auctionData?.currentPrice as number) + 1,
+												message: `Minimum bid is ${currencyFormatter((auctionData?.currentPrice as number) + 1)}`,
+											},
+										})}
+									/>
+									{errors.amount && <p className="text-red-500">{errors.amount.message}</p>}
+								</form>
+							}
+						/>
 					</div>
 				</div>
 			)}
