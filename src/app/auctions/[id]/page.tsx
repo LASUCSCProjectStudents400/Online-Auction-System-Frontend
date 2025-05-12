@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Header from "@/components/Header";
 import { useAuctions } from "@/hooks/useAuction";
 import { currencyFormatter, getTimeRemaining } from "@/utils";
 import Spinner from "@/ui/Spinner";
 import Modal from "@/components/Modal";
 import { useForm } from "react-hook-form";
 import { useBid } from "@/hooks/useBid";
+import CustomLayout from "@/components/CustomLayout";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions(params.id);
@@ -29,15 +29,13 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 	};
 
 	return (
-		<div>
-			<Header />
-
+		<CustomLayout>
 			{isLoadingSingleAuction && <Spinner />}
 
 			{singleAuctionError && <div className="text-red-500 text-center py-10">Error: {singleAuctionError.message}</div>}
 
 			{!singleAuctionError && !isLoadingSingleAuction && auctionData && (
-				<div className="flex items-center lg:px-20 md:px-10 px-5 mt-16 gap-10 flex-col md:flex-row">
+				<div className="flex items-center lg:px-20 md:px-10 px-5 pt-32 pb-20 gap-10 flex-col md:flex-row">
 					<Image
 						src={auctionData?.image as string}
 						alt={auctionData?.title as string}
@@ -100,7 +98,7 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 					</div>
 				</div>
 			)}
-		</div>
+		</CustomLayout>
 	);
 };
 
