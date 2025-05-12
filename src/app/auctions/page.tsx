@@ -3,7 +3,7 @@
 import { useAuctions } from "@/hooks/useAuction";
 import AuctionCardSkeleton from "@/components/AuctionCardSkeleton";
 import AuctionCard from "@/components/AuctionCard";
-import Header from "@/components/Header";
+import CustomLayout from "@/components/CustomLayout";
 
 const AuctionsPage = () => {
 	const { auctions, isLoadingAuctions, auctionsError } = useAuctions();
@@ -12,10 +12,8 @@ const AuctionsPage = () => {
 	const skeletonCount = 3;
 
 	return (
-		<div>
-			<Header />
-
-			<div className="lg:px-20 md:px-10 px-5 mt-16">
+		<CustomLayout>
+			<div className="lg:px-20 md:px-10 px-5 pt-32 pb-20">
 				<h1 className="lg:text-5xl md:text-4xl text-3xl font-bold">All Products</h1>
 				{/* Display error message if there's an error */}
 				{auctionsError && (
@@ -45,7 +43,7 @@ const AuctionsPage = () => {
 					<div className="text-gray-500 text-center py-10">No auctions available at the moment.</div>
 				)}
 			</div>
-		</div>
+		</CustomLayout>
 	);
 };
 
