@@ -8,6 +8,7 @@ import Logo from "@/components/Logo";
 
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { FaArrowLeft } from "react-icons/fa6";
+import ProfileDropdown from "./ProfileDropdown";
 
 const Header = () => {
 	const [, setIsActive] = React.useState(0);
@@ -60,6 +61,10 @@ const Header = () => {
 				</ul>
 			</nav>
 
+			<div className="hover:text-primary hidden sm:block font-semibold">
+				<ProfileDropdown />
+			</div>
+
 			{/* =========== Mobile Menu ============ */}
 			<nav
 				className={`${
@@ -107,10 +112,6 @@ const Header = () => {
 					onClick={() => setShowNav(true)}
 				/>
 			)}
-
-			<Link href="/login" className="hover:text-primary hidden sm:block font-semibold">
-				Login
-			</Link>
 		</header>
 	);
 };
