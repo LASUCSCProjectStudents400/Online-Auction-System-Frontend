@@ -1,6 +1,10 @@
+"use client";
+
+import { useUser } from "@/hooks/useUser";
 import Link from "next/link";
 
 const HomeMain = () => {
+	const { user, isLoading } = useUser();
 	return (
 		<div className="lg:px-20 md:px-10 px-5 md:h-screen md:py-20 pt-32 py-20 md:pt-0 flex flex-col items-center justify-center text-center">
 			<p className="md:text-lg sm:text-sm text-xs text-primary font-medium bg-blue-100 w-fit py-2 px-4 rounded-md items-center">
@@ -14,9 +18,14 @@ const HomeMain = () => {
 				Explore Exclusive Treasures. Claim Your Next Great Find.
 			</h1>
 
-			<Link href="/auctions" className="md:py-4 py-2.5 sm:px-16 px-10 rounded-md bg-primary text-white">
-				Browse Items
-			</Link>
+			{!isLoading && (
+				<Link
+					href={`${user?.data.user ? "/auctions" : "/login"}`}
+					className="md:py-4 py-2.5 sm:px-16 px-10 rounded-md bg-primary text-white"
+				>
+					{user?.data.user ? "Explore Auctions" : "Get Started"}
+				</Link>
+			)}
 		</div>
 	);
 };
