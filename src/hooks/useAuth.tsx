@@ -1,0 +1,54 @@
+import { APILogout, APIUpdatePassword } from "@/http";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { deleteCookie } from "cookies-next";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+
+export const useAuth = (reset?: { reset?: () => void }) => {
+	const queryClient = useQueryClient();
+	const router = useRouter();
+
+	const { mutate: updatePassword, isPending: isUpdatingPassword } = useMutation({
+		mutationFn: APIUpdatePassword,
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["user"],
+			});
+
+			toast.success("Password updated successfully");
+		},
+		onError: (error: AxiosError) => {
+			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
+			toast.error(errorMessage);
+		},
+		onSettled: () => {
+			if (reset?.reset) {
+				reset.reset();
+			}
+		},
+	});
+
+	const { mutate: logout, isPending: isLoggingOut } = useMutation({
+		mutationFn: APILogout,
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["user"],
+			});
+
+			deleteCookie("token");
+
+			toast.success("Logged out successfully");
+			router.replace("/login");
+		},
+		onError: (error: AxiosError) => {
+			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
+			toast.error(errorMessage);
+
+			deleteCookie("token");
+			router.replace("/login");
+		},
+	});
+
+	return { updatePassword, isUpdatingPassword, logout, isLoggingOut };
+};
