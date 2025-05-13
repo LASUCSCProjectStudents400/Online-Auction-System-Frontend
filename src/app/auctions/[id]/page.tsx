@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useAuctions } from "@/hooks/useAuction";
-import { currencyFormatter, getTimeRemaining } from "@/utils";
-import Spinner from "@/ui/Spinner";
-import Modal from "@/components/Modal";
+
 import { useForm } from "react-hook-form";
 import { useBid } from "@/hooks/useBid";
+import { useAuctions } from "@/hooks/useAuction";
+import { currencyFormatter, getTimeRemaining } from "@/utils";
+
+import Spinner from "@/ui/Spinner";
+import Modal from "@/components/Modal";
 import CustomLayout from "@/components/CustomLayout";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
@@ -77,6 +79,9 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 								<form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
 									<p className="text-lg font-semibold">
 										Current Price: {currencyFormatter(auctionData?.currentPrice as number)}
+									</p>
+									<p className="text-gray-500">
+										Minimum Bid: {currencyFormatter((auctionData?.currentPrice as number) + 1)}
 									</p>
 
 									<input
