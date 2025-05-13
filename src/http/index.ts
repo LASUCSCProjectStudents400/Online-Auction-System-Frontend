@@ -1,8 +1,13 @@
-import { Login, Signup } from "@/types/auth.types";
+import { UpdatePassword, Login, Signup } from "@/types/auth.types";
 import $http from "./xhr";
 
+// Auth
+export const APIGetUser = async () => await $http.get("/v1/users/me").then((res) => res.data);
 export const APILogin = async (data: Login) => await $http.post("/v1/users/login", data).then((res) => res.data);
 export const APISignup = async (data: Signup) => await $http.post("/v1/users/signup", data).then((res) => res.data);
+export const APILogout = async () => await $http.get("/v1/users/logout").then((res) => res.data);
+export const APIUpdatePassword = async (data: UpdatePassword) =>
+	await $http.patch("/v1/users/updateMyPassword", data).then((res) => res.data);
 
 // Auctions
 export const APIGetAuctions = async () => await $http.get("/v1/auctions").then((res) => res.data);
