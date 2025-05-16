@@ -1,4 +1,6 @@
-import { APILogout, APIUpdatePassword } from "@/http";
+"use client";
+
+import { APIForgotPassword, APILogout, APIResetPassword, APIUpdatePassword } from "@/http";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { deleteCookie } from "cookies-next";
@@ -17,6 +19,43 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 			});
 
 			toast.success("Password updated successfully");
+		},
+		onError: (error: AxiosError) => {
+			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
+			toast.error(errorMessage);
+		},
+		onSettled: () => {
+			if (reset?.reset) {
+				reset.reset();
+			}
+		},
+	});
+
+	const { mutate: forgotPassword, isPending: isPendingForgotPassword } = useMutation({
+		mutationFn: APIForgotPassword,
+		onSuccess: (data: { status: string; message: string }) => {
+			toast.success(data.message || "Password reset link sent to your email");
+		},
+		onError: (error: AxiosError) => {
+			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
+			toast.error(errorMessage);
+		},
+		onSettled: () => {
+			if (reset?.reset) {
+				reset.reset();
+			}
+		},
+	});
+
+	const { mutate: resetPassword, isPending: isPendingResetPassword } = useMutation({
+		mutationFn: APIResetPassword,
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["user"],
+			});
+
+			toast.success("Password updated successfully");
+			router.replace("/login");
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
@@ -50,5 +89,14 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 		},
 	});
 
-	return { updatePassword, isUpdatingPassword, logout, isLoggingOut };
+	return {
+		updatePassword,
+		isUpdatingPassword,
+		logout,
+		isLoggingOut,
+		forgotPassword,
+		isPendingForgotPassword,
+		resetPassword,
+		isPendingResetPassword,
+	};
 };
