@@ -11,6 +11,7 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
+	// Update Password
 	const { mutate: updatePassword, isPending: isUpdatingPassword } = useMutation({
 		mutationFn: APIUpdatePassword,
 		onSuccess: () => {
@@ -31,6 +32,7 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 		},
 	});
 
+	// Forgot Password
 	const { mutate: forgotPassword, isPending: isPendingForgotPassword } = useMutation({
 		mutationFn: APIForgotPassword,
 		onSuccess: (data: { status: string; message: string }) => {
@@ -47,6 +49,7 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 		},
 	});
 
+	// Reset Password
 	const { mutate: resetPassword, isPending: isPendingResetPassword } = useMutation({
 		mutationFn: APIResetPassword,
 		onSuccess: () => {
@@ -68,6 +71,7 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 		},
 	});
 
+	// Logout
 	const { mutate: logout, isPending: isLoggingOut } = useMutation({
 		mutationFn: APILogout,
 		onSuccess: () => {
