@@ -28,8 +28,8 @@ const AllProducts = () => {
 			{/* Display actual auction cards when data is loaded */}
 			{!isLoadingAuctions && auctions?.data.auctions && (
 				<div className="grid xl:grid-cols-3 md:grid-cols-2 gap-4">
-					{auctions.data.auctions.map((auction) => (
-						<AuctionCard key={auction.id} auction={auction} />
+					{auctions.data.auctions.map((auction, index) => (
+						<AuctionCard key={auction.id} auction={auction} index={index} />
 					))}
 				</div>
 			)}

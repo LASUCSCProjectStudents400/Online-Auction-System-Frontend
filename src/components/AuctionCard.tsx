@@ -1,3 +1,4 @@
+import { Slide } from "@/animated/Slide";
 import { Auction } from "@/types/auction.types";
 import { currencyFormatter, getTimeRemaining } from "@/utils";
 import Image from "next/image";
@@ -6,11 +7,15 @@ import React from "react";
 import { FaAngleRight, FaRegClock } from "react-icons/fa6";
 import { GoTag } from "react-icons/go";
 
-const AuctionCard = ({ auction }: { auction: Auction }) => {
+const AuctionCard = ({ auction, index }: { auction: Auction; index?: number }) => {
 	const timeRemaining = getTimeRemaining(auction.endTime);
 
 	return (
-		<div key={auction.id} className="w-full bg-white rounded-lg overflow-hidden shadow-lg">
+		<Slide
+			towards={index && index % 2 === 1 ? "right" : "left"}
+			key={auction.id}
+			className="w-full bg-white rounded-lg overflow-hidden shadow-lg"
+		>
 			<div className="relative">
 				<Link href={`/auctions/${auction.id}`}>
 					<Image
@@ -75,7 +80,7 @@ const AuctionCard = ({ auction }: { auction: Auction }) => {
 					</Link>
 				</div>
 			</div>
-		</div>
+		</Slide>
 	);
 };
 

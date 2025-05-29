@@ -30,7 +30,7 @@ const Header = () => {
 	}
 
 	return (
-		<header className="flex items-center justify-between gap-2 fixed lg:w-[calc(100%-5rem)] md:w-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] -translate-x-1/2 left-1/2 top-5 z-50 bg-blue-100/90 p-5 border rounded-lg">
+		<header className="flex items-center justify-between gap-2 fixed lg:w-[calc(100%-5rem)] md:w-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] -translate-x-1/2 left-1/2 top-5 z-50 bg-blue-100/90 p-5 border rounded-lg shadow-sm">
 			<Logo />
 
 			{/* ============ Large Screen Menu ============ */}

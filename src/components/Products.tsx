@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useAuctions } from "@/hooks/useAuction";
 import AuctionCard from "./AuctionCard";
 import AuctionCardSkeleton from "./AuctionCardSkeleton";
+import { Slide } from "@/animated/Slide";
 
 const Products = () => {
 	const { auctions, isLoadingAuctions, auctionsError } = useAuctions();
@@ -13,19 +14,21 @@ const Products = () => {
 	return (
 		<div className="lg:px-20 md:px-10 px-5 mt-10">
 			<div className="flex items-center justify-between space-x-2 mb-10">
-				<div>
+				<Slide towards="left">
 					<h1 className="md:text-4xl text-3xl font-bold mb-2">Products</h1>
 					<p className="md:text-lg font-medium max-w-[30rem]">
 						Browse our most sought-after auctions and make your collection richer and more remarkable.
 					</p>
-				</div>
+				</Slide>
 
-				<Link
-					href="/auctions"
-					className="border border-primary hover:bg-primary hover:text-white rounded-md py-2 px-5 text-primary font-medium text-center"
-				>
-					Browse All
-				</Link>
+				<Slide towards="right">
+					<Link
+						href="/auctions"
+						className="border border-primary hover:bg-primary hover:text-white rounded-md py-2 px-5 text-primary font-medium text-center"
+					>
+						Browse All
+					</Link>
+				</Slide>
 			</div>
 
 			{/* Display error message if there's an error */}
@@ -45,8 +48,8 @@ const Products = () => {
 			{/* Display actual auction cards when data is loaded */}
 			{!isLoadingAuctions && auctions?.data.auctions && (
 				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4 pt-5">
-					{auctions.data.auctions.map((auction) => (
-						<AuctionCard key={auction.id} auction={auction} />
+					{auctions.data.auctions.map((auction, index) => (
+						<AuctionCard key={auction.id} auction={auction} index={index} />
 					))}
 				</div>
 			)}

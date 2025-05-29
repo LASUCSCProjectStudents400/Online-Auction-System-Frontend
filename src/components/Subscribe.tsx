@@ -1,10 +1,11 @@
+import { Slide } from "@/animated/Slide";
 import { FaPaperPlane } from "react-icons/fa";
 
 const Subscribe = () => {
 	return (
 		<section className="bg-blue-100 lg:mt-20 mt-10 md:py-20 py-10 md:px-20 px-5 flex flex-col items-center">
 			<div className="max-w-[110rem] w-full">
-				<div
+				<Slide
 					className="bg-blue-500 rounded-lg flex flex-col items-center jusfify-center text-center text-white md:p-16 p-8 relative"
 					style={{ backgroundImage: `url(/images/green_design.png)`, backgroundSize: "cover" }}
 				>
@@ -23,7 +24,7 @@ const Subscribe = () => {
 							<FaPaperPlane />
 						</button>
 					</form>
-				</div>
+				</Slide>
 			</div>
 		</section>
 	);

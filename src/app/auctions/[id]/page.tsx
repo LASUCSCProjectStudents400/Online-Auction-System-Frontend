@@ -11,6 +11,7 @@ import Spinner from "@/ui/Spinner";
 import Modal from "@/components/Modal";
 import CustomLayout from "@/components/CustomLayout";
 import BidHistory from "@/components/BidHistory";
+import { Slide } from "@/animated/Slide";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions(params.id);
@@ -40,15 +41,17 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 			{!singleAuctionError && !isLoadingSingleAuction && auctionData && (
 				<div>
 					<div className="bg-blue-50 flex items-center lg:px-20 md:px-10 px-5 pt-32 pb-20 gap-10 flex-col md:flex-row">
-						<Image
-							src={auctionData?.image as string}
-							alt={auctionData?.title as string}
-							width={500}
-							height={500}
-							className="w-full h-[30rem] object-cover rounded-xl"
-						/>
+						<Slide towards="left" className="w-full h-[30rem]">
+							<Image
+								src={auctionData?.image as string}
+								alt={auctionData?.title as string}
+								width={500}
+								height={500}
+								className="w-full h-full object-cover rounded-xl"
+							/>
+						</Slide>
 
-						<div className="w-full">
+						<Slide towards="right" className="w-full">
 							<span className="font-medium text-primary bg-blue-100 rounded-full py-2 px-5">
 								{auctionData?.category.name}
 							</span>
@@ -102,7 +105,7 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 									</form>
 								}
 							/>
-						</div>
+						</Slide>
 					</div>
 
 					<BidHistory auctionId={params.id} auctionTitle={auction.data.auction.title} />
