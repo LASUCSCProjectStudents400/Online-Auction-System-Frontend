@@ -1,9 +1,10 @@
-import { APIPlaceBid } from "@/http";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { APIGetBidHistoryByAuctionId, APIPlaceBid } from "@/http";
+import { SingleBidResponse } from "@/types/bid.types";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import toast from "react-hot-toast";
 
-export const useBid = (reset?: { reset?: () => void }) => {
+export const useBid = ({ reset, auctionId }: { reset?: () => void; auctionId?: { auctionId: string } }) => {
 	const queryClient = useQueryClient();
 
 	const { mutate: placeBid, isPending: isPlacingBid } = useMutation({
@@ -21,11 +22,21 @@ export const useBid = (reset?: { reset?: () => void }) => {
 			toast.error(errorMessage);
 		},
 		onSettled: () => {
-			if (reset?.reset) {
-				reset.reset();
+			if (reset) {
+				reset();
 			}
 		},
 	});
 
-	return { placeBid, isPlacingBid };
+	const {
+		data: bidHistory,
+		isLoading: isLoadingBidHistory,
+		error: bidHistoryError,
+	} = useQuery<SingleBidResponse>({
+		queryKey: ["bidHistory"],
+		queryFn: () => APIGetBidHistoryByAuctionId(auctionId?.auctionId as string),
+		enabled: !!auctionId?.auctionId,
+	});
+
+	return { placeBid, isPlacingBid, bidHistory, isLoadingBidHistory, bidHistoryError };
 };
