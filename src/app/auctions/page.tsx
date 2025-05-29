@@ -13,7 +13,7 @@ const AuctionsPage = () => {
 
 	return (
 		<CustomLayout>
-			<div className="lg:px-20 md:px-10 px-5 pt-32 pb-20">
+			<div className="lg:px-20 md:px-10 px-5 pt-32 pb-8">
 				<h1 className="lg:text-5xl md:text-4xl text-3xl font-bold">All Products</h1>
 				{/* Display error message if there's an error */}
 				{auctionsError && (
