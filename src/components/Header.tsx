@@ -9,8 +9,10 @@ import Logo from "@/components/Logo";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { FaArrowLeft } from "react-icons/fa6";
 import ProfileDropdown from "./ProfileDropdown";
+import { useUser } from "@/hooks/useUser";
 
 const Header = () => {
+	const { user } = useUser();
 	const [, setIsActive] = React.useState(0);
 	const [showNav, setShowNav] = React.useState(false);
 	const pathname = usePathname();
@@ -61,9 +63,23 @@ const Header = () => {
 				</ul>
 			</nav>
 
-			<div className="hover:text-primary hidden sm:block font-semibold">
-				<ProfileDropdown />
-			</div>
+			{!user?.data.user && (
+				<div className="flex items-center gap-3">
+					<Link href="/login" className="text-primary font-semibold">
+						Login
+					</Link>
+					<Link href="/signup" className="bg-primary text-white rounded-md px-4 py-2">
+						Sign Up
+					</Link>
+				</div>
+			)}
+
+			{/* Profile Dropdown */}
+			{user?.data.user && (
+				<div className="hover:text-primary hidden sm:block font-semibold">
+					<ProfileDropdown user={user?.data.user} />
+				</div>
+			)}
 
 			{/* =========== Mobile Menu ============ */}
 			<nav
