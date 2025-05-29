@@ -1,12 +1,11 @@
 import { useAuth } from "@/hooks/useAuth";
-import { useUser } from "@/hooks/useUser";
+import { User } from "@/types/auth.types";
 import MiniSpinner from "@/ui/MiniSpinner";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-const ProfileDropdown = () => {
-	const { user } = useUser();
+const ProfileDropdown = ({ user }: { user: User | undefined }) => {
 	const { isLoggingOut, logout } = useAuth();
 	const router = useRouter();
 
@@ -14,10 +13,7 @@ const ProfileDropdown = () => {
 		<Dropdown>
 			<DropdownTrigger>
 				<Image
-					src={
-						user?.data.user.avatar ||
-						"https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"
-					}
+					src={user?.avatar || "https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"}
 					alt="Profile"
 					width={40}
 					height={40}
@@ -30,8 +26,7 @@ const ProfileDropdown = () => {
 					<div className="flex items-center gap-2 border-b border-b-gray-200 pb-2">
 						<Image
 							src={
-								user?.data.user.avatar ||
-								"https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"
+								user?.avatar || "https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"
 							}
 							alt="Profile"
 							width={40}
@@ -39,8 +34,8 @@ const ProfileDropdown = () => {
 							className="rounded-full cursor-pointer"
 						/>
 						<div>
-							<p className="text-sm font-semibold">{user?.data.user.name}</p>
-							<p className="text-xs text-gray-500">{user?.data.user.email}</p>
+							<p className="text-sm font-semibold">{user?.name}</p>
+							<p className="text-xs text-gray-500">{user?.email}</p>
 						</div>
 					</div>
 				</DropdownItem>
