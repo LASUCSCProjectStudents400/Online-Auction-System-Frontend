@@ -23,13 +23,13 @@ export default function TableComponent({ auctionId, auctionTitle }: { auctionId:
 				className="text-left"
 			>
 				<TableHeader>
-					<TableColumn>NAME</TableColumn>
-					<TableColumn>EMAIL</TableColumn>
-					<TableColumn>HIGHEST BIDDER ID</TableColumn>
-					<TableColumn>ROLE</TableColumn>
-					<TableColumn>STATUS</TableColumn>
-					<TableColumn>CURRENT PRICE</TableColumn>
-					<TableColumn>CREATED AT</TableColumn>
+					<TableColumn className="p-2">NAME</TableColumn>
+					<TableColumn className="p-2">EMAIL</TableColumn>
+					<TableColumn className="p-2">HIGHEST BIDDER ID</TableColumn>
+					<TableColumn className="p-2">ROLE</TableColumn>
+					<TableColumn className="p-2">STATUS</TableColumn>
+					<TableColumn className="p-2">CURRENT PRICE</TableColumn>
+					<TableColumn className="p-2">CREATED AT</TableColumn>
 				</TableHeader>
 
 				<TableBody>
