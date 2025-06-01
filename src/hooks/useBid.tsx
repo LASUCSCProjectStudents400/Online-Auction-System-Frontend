@@ -1,4 +1,4 @@
-import { APIGetBidHistoryByAuctionId, APIPlaceBid } from "@/http";
+import { APIGetBidHistory, APIGetBidHistoryByAuctionId, APIPlaceBid } from "@/http";
 import { SingleBidResponse } from "@/types/bid.types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
@@ -10,11 +10,11 @@ export const useBid = ({ reset, auctionId }: { reset?: () => void; auctionId?: {
 	const { mutate: placeBid, isPending: isPlacingBid } = useMutation({
 		mutationFn: ({ auctionId, amount }: { auctionId: string; amount: number }) => APIPlaceBid(auctionId, amount),
 		onSuccess: () => {
-			toast.success("Bid placed successfully!");
-
 			queryClient.invalidateQueries({
-				queryKey: ["auctions"],
+				queryKey: ["bidHistory", auctionId?.auctionId],
 			});
+
+			toast.success("Bid placed successfully!");
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage =
@@ -29,14 +29,34 @@ export const useBid = ({ reset, auctionId }: { reset?: () => void; auctionId?: {
 	});
 
 	const {
+		data: bidHistoryByAuctionId,
+		isLoading: isLoadingBidHistoryByAuctionId,
+		error: bidHistoryErrorByAuctionId,
+	} = useQuery<SingleBidResponse>({
+		queryKey: ["bidHistory", auctionId?.auctionId],
+		queryFn: () => APIGetBidHistoryByAuctionId(auctionId?.auctionId as string),
+		enabled: !!auctionId?.auctionId,
+	});
+
+	const {
 		data: bidHistory,
 		isLoading: isLoadingBidHistory,
 		error: bidHistoryError,
 	} = useQuery<SingleBidResponse>({
 		queryKey: ["bidHistory"],
-		queryFn: () => APIGetBidHistoryByAuctionId(auctionId?.auctionId as string),
-		enabled: !!auctionId?.auctionId,
+		queryFn: APIGetBidHistory,
 	});
 
-	return { placeBid, isPlacingBid, bidHistory, isLoadingBidHistory, bidHistoryError };
+	const isLoading = isLoadingBidHistory || isLoadingBidHistoryByAuctionId;
+
+	return {
+		placeBid,
+		isPlacingBid,
+		bidHistory,
+		isLoading,
+		bidHistoryError,
+		bidHistoryByAuctionId,
+		isLoadingBidHistoryByAuctionId,
+		bidHistoryErrorByAuctionId,
+	};
 };
