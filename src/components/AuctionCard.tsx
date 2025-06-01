@@ -1,6 +1,7 @@
 import { Slide } from "@/animated/Slide";
+import { useCountdown } from "@/hooks/useCountDown";
 import { Auction } from "@/types/auction.types";
-import { currencyFormatter, getTimeRemaining } from "@/utils";
+import { currencyFormatter } from "@/utils";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -8,7 +9,7 @@ import { FaAngleRight, FaRegClock } from "react-icons/fa6";
 import { GoTag } from "react-icons/go";
 
 const AuctionCard = ({ auction, index }: { auction: Auction; index?: number }) => {
-	const timeRemaining = getTimeRemaining(auction.endTime);
+	const timeRemaining = useCountdown(auction.endTime);
 
 	return (
 		<Slide
