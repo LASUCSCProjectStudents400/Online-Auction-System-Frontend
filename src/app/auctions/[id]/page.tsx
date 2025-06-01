@@ -5,19 +5,20 @@ import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { useBid } from "@/hooks/useBid";
 import { useAuctions } from "@/hooks/useAuction";
-import { currencyFormatter, getTimeRemaining } from "@/utils";
+import { currencyFormatter } from "@/utils";
 
 import Spinner from "@/ui/Spinner";
 import Modal from "@/components/Modal";
 import CustomLayout from "@/components/CustomLayout";
 import BidHistory from "@/components/BidHistory";
 import { Slide } from "@/animated/Slide";
+import { useCountdown } from "@/hooks/useCountDown";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions(params.id);
 
 	const auctionData = auction?.data.auction;
-	const timeRemaining = getTimeRemaining(auctionData?.endTime as string);
+	const timeRemaining = useCountdown(auctionData?.endTime as string);
 
 	const {
 		register,
