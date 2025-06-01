@@ -1,6 +1,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { User } from "@/types/auth.types";
 import MiniSpinner from "@/ui/MiniSpinner";
+import { getFirstLetter } from "@/utils";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -12,27 +13,25 @@ const ProfileDropdown = ({ user }: { user: User | undefined }) => {
 	return (
 		<Dropdown>
 			<DropdownTrigger>
-				<Image
-					src={user?.avatar || "https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"}
-					alt="Profile"
-					width={40}
-					height={40}
-					className="rounded-full cursor-pointer"
-				/>
+				{user?.avatar ? (
+					<Image src={user.avatar} alt="Profile" width={40} height={40} className="rounded-full cursor-pointer" />
+				) : (
+					<div className="bg-blue-200 text-primary w-10 h-10 rounded-full border border-primary flex items-center justify-center cursor-pointer">
+						{getFirstLetter(user?.name as string)}
+					</div>
+				)}
 			</DropdownTrigger>
 
 			<DropdownMenu aria-label="Static Actions">
 				<DropdownItem key="profile">
 					<div className="flex items-center gap-2 border-b border-b-gray-200 pb-2">
-						<Image
-							src={
-								user?.avatar || "https://res.cloudinary.com/dt0ztptgs/image/upload/v1724925223/gbyg5hwohejzvyowbghf.jpg"
-							}
-							alt="Profile"
-							width={40}
-							height={40}
-							className="rounded-full cursor-pointer"
-						/>
+						{user?.avatar ? (
+							<Image src={user.avatar} alt="Profile" width={40} height={40} className="rounded-full cursor-pointer" />
+						) : (
+							<div className="bg-blue-200 text-primary w-8 h-8 rounded-full border border-primary flex items-center justify-center cursor-pointer">
+								{getFirstLetter(user?.name as string)}
+							</div>
+						)}
 						<div>
 							<p className="text-sm font-semibold">{user?.name}</p>
 							<p className="text-xs text-gray-500">{user?.email}</p>
