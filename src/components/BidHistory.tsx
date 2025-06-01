@@ -3,11 +3,12 @@ import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Spinne
 import { useBid } from "@/hooks/useBid";
 import { formatDate } from "@/utils";
 
-export default function TableComponent({ auctionId, auctionTitle }: { auctionId: string; auctionTitle: string }) {
-	const { bidHistory, bidHistoryError, isLoadingBidHistory } = useBid({ auctionId: { auctionId } });
+export default function BidHistory({ auctionId, auctionTitle }: { auctionId: string; auctionTitle: string }) {
+	const { bidHistoryByAuctionId, bidHistoryErrorByAuctionId, isLoading } = useBid({ auctionId: { auctionId } });
 
-	if (isLoadingBidHistory) return <Spinner />;
-	if (bidHistoryError) return <div className="text-red-500 text-center py-10">Error: {bidHistoryError.message}</div>;
+	if (isLoading) return <Spinner />;
+	if (bidHistoryErrorByAuctionId)
+		return <div className="text-red-500 text-center py-10">Error: {bidHistoryErrorByAuctionId.message}</div>;
 
 	return (
 		<div className="flex flex-col gap-3 lg:px-20 md:px-10 px-5 bg-blue-50 py-10">
@@ -23,22 +24,21 @@ export default function TableComponent({ auctionId, auctionTitle }: { auctionId:
 				className="text-left"
 			>
 				<TableHeader>
-					<TableColumn className="p-2">NAME</TableColumn>
+					<TableColumn className="p-2">BIDDER</TableColumn>
 					<TableColumn className="p-2">EMAIL</TableColumn>
-					<TableColumn className="p-2">HIGHEST BIDDER ID</TableColumn>
+					<TableColumn className="p-2">BID AMOUNT</TableColumn>
 					<TableColumn className="p-2">ROLE</TableColumn>
 					<TableColumn className="p-2">STATUS</TableColumn>
-					<TableColumn className="p-2">CURRENT PRICE</TableColumn>
 					<TableColumn className="p-2">CREATED AT</TableColumn>
 				</TableHeader>
 
 				<TableBody>
-					{bidHistory?.data && bidHistory.data.length > 0 ? (
-						bidHistory.data.map((bid, i) => (
+					{bidHistoryByAuctionId?.data && bidHistoryByAuctionId.data.length > 0 ? (
+						bidHistoryByAuctionId.data.map((bid, i) => (
 							<TableRow key={i}>
 								<TableCell>{bid.user.name}</TableCell>
 								<TableCell>{bid.user.email}</TableCell>
-								<TableCell>{bid.auction.highestBidderId}</TableCell>
+								<TableCell className="text-primary font-semibold">{bid.amount}</TableCell>
 								<TableCell>{bid.user.role}</TableCell>
 								<TableCell>
 									{bid.auction.status === "LIVE" ? (
@@ -49,8 +49,7 @@ export default function TableComponent({ auctionId, auctionTitle }: { auctionId:
 										<span className="text-yellow-500 bg-yellow-100 py-1 px-2 rounded-full text-sm">UPCOMING</span>
 									)}
 								</TableCell>
-								<TableCell className="text-primary font-semibold">{bid.auction.currentPrice}</TableCell>
-								<TableCell>{formatDate(bid.auction.createdAt)}</TableCell>
+								<TableCell>{formatDate(bid.createdAt)}</TableCell>
 							</TableRow>
 						))
 					) : (
