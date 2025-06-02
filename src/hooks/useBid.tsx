@@ -1,5 +1,5 @@
 import { APIGetBidHistory, APIGetBidHistoryByAuctionId, APIPlaceBid } from "@/http";
-import { SingleBidResponse } from "@/types/bid.types";
+import { BidHistoryResponse } from "@/types/bid.types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import toast from "react-hot-toast";
@@ -32,7 +32,7 @@ export const useBid = ({ reset, auctionId }: { reset?: () => void; auctionId?: {
 		data: bidHistoryByAuctionId,
 		isLoading: isLoadingBidHistoryByAuctionId,
 		error: bidHistoryErrorByAuctionId,
-	} = useQuery<SingleBidResponse>({
+	} = useQuery<BidHistoryResponse>({
 		queryKey: ["bidHistory", auctionId?.auctionId],
 		queryFn: () => APIGetBidHistoryByAuctionId(auctionId?.auctionId as string),
 		enabled: !!auctionId?.auctionId,
@@ -42,7 +42,7 @@ export const useBid = ({ reset, auctionId }: { reset?: () => void; auctionId?: {
 		data: bidHistory,
 		isLoading: isLoadingBidHistory,
 		error: bidHistoryError,
-	} = useQuery<SingleBidResponse>({
+	} = useQuery<BidHistoryResponse>({
 		queryKey: ["bidHistory"],
 		queryFn: APIGetBidHistory,
 	});
