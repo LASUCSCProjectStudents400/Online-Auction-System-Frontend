@@ -21,7 +21,14 @@ export default function BidHistory({ auctionId, auctionTitle }: { auctionId: str
 				defaultSelectedKeys={["2"]}
 				color="secondary"
 				selectionMode="single"
-				className="text-left"
+				className="text-left overflow-x-auto"
+				classNames={{
+					wrapper: "bg-transparent border-none rounded-none min-w-[40rem]", // Or whatever background you want
+					table: "min-w-full bg-blue-400",
+					thead: "bg-blue-100",
+					tbody: "bg-white",
+					tr: "hover:bg-blue-50",
+				}}
 			>
 				<TableHeader>
 					<TableColumn className="p-2">BIDDER</TableColumn>
