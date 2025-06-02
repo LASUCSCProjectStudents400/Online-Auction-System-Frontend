@@ -35,7 +35,7 @@ const Header = () => {
 
 			{/* ============ Large Screen Menu ============ */}
 			<nav className="sm:block hidden">
-				<ul className="flex space-x-7 font-semibold text-lg">
+				<ul className="flex md:space-x-7 space-x-3 font-semibold text-lg">
 					{navContent.map((value, i) => {
 						return (
 							<li
