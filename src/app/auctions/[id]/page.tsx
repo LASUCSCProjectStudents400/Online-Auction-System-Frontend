@@ -41,7 +41,7 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 
 			{!singleAuctionError && !isLoadingSingleAuction && auctionData && (
 				<div>
-					<div className="bg-blue-50 flex items-center lg:px-20 md:px-10 px-5 pt-32 pb-20 gap-10 flex-col md:flex-row">
+					<div className="bg-blue-50 flex items-center lg:px-20 md:px-10 px-5 pt-32 sm:pb-20 pb-10 gap-10 flex-col md:flex-row">
 						<Slide towards="left" className="w-full h-[30rem]">
 							<Image
 								src={auctionData?.image as string}
