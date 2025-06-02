@@ -13,7 +13,7 @@ const Products = () => {
 
 	return (
 		<div className="lg:px-20 md:px-10 px-5 mt-10">
-			<div className="flex items-center justify-between space-x-2 mb-10">
+			<div className="flex sm:flex-row flex-col sm:items-center items-start justify-between sm:gap-2 gap-5 mb-10">
 				<Slide towards="left">
 					<h1 className="md:text-4xl text-3xl font-bold mb-2">Products</h1>
 					<p className="md:text-lg font-medium max-w-[30rem]">
