@@ -3,14 +3,12 @@
 import CustomLayout from "@/components/CustomLayout";
 import Table from "@/components/Table";
 import { useBid } from "@/hooks/useBid";
-import Spinner from "@/ui/Spinner";
+import MiniSpinner from "@/ui/MiniSpinner";
+import { AxiosError } from "axios";
 import React from "react";
 
 const BidHistory = () => {
 	const { bidHistory, isLoading, bidHistoryError } = useBid({});
-
-	if (isLoading) return <Spinner />;
-	if (bidHistoryError) return <div className="text-red-500 text-center py-10">Error: {bidHistoryError.message}</div>;
 
 	return (
 		<CustomLayout>
@@ -19,10 +17,26 @@ const BidHistory = () => {
 					All your bids &mdash; <span className="text-gray-500">Bid History</span>
 				</h1>
 
-				<Table
-					data={bidHistory}
-					tableColumn={["BIDDER", "EMAIL", "AUCTION ITEM", "BID AMOUNT", "ROLE", "STATUS", "CREATED AT"]}
-				/>
+				{isLoading && (
+					<div className="flex justify-center items-center py-10">
+						<MiniSpinner color="#2e5bff" size="40" />
+					</div>
+				)}
+
+				{bidHistoryError && (
+					<div className="text-lg font-medium text-center py-10">
+						Error:{" "}
+						{((bidHistoryError as AxiosError).response?.data as { message: string }).message ||
+							"An error occurred while fetching bid history."}
+					</div>
+				)}
+
+				{bidHistory?.data && (
+					<Table
+						data={bidHistory}
+						tableColumn={["BIDDER", "EMAIL", "AUCTION ITEM", "BID AMOUNT", "ROLE", "STATUS", "CREATED AT"]}
+					/>
+				)}
 			</div>
 		</CustomLayout>
 	);
