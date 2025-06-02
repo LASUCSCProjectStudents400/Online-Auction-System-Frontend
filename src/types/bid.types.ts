@@ -22,9 +22,12 @@ export interface Bid {
 	};
 }
 
-export interface SingleBidResponse {
+export interface BidHistoryResponse {
 	status: string;
 	data: Bid[];
 }
 
-export type BidHistory = ApiResponse<{ bids: Bid[] }>;
+export interface BidHistoryResponse {
+	status: string;
+	data: Bid[];
+}
