@@ -12,6 +12,8 @@ export const APIForgotPassword = async (email: string) =>
 	await $http.post("/v1/users/forgotPassword", { email }).then((res) => res.data);
 export const APIResetPassword = async (data: { password: string; resetToken: string }) =>
 	await $http.patch(`/v1/users/resetPassword/${data.resetToken}`, data).then((res) => res.data);
+export const APIVerifyEmail = async (token: string) =>
+	await $http.get(`/v1/users/verifyEmail/${token}`).then((res) => res.data);
 
 // Auctions
 export const APIGetAuctions = async () => await $http.get("/v1/auctions").then((res) => res.data);
