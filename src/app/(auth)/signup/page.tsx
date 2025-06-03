@@ -36,7 +36,11 @@ const SignupPage = () => {
 	});
 
 	const onSubmit = (data: Signup) => {
-		signup(data);
+		if (data.role === "SELLER") {
+			signup(data);
+		} else {
+			signup({ ...data, role: "BIDDER" });
+		}
 	};
 
 	return (
@@ -104,7 +108,14 @@ const SignupPage = () => {
 
 					{errors.password && <span className="text-red-500 text-sm">{errors.password.message}</span>}
 
-					<div className="flex space-x-3 py-2">
+					<div className="flex space-x-3">
+						<input type="checkbox" id="seller" {...register("role")} value="SELLER" />
+						<label htmlFor="seller" className="text-gray-600">
+							Sign up as a SELLER
+						</label>
+					</div>
+
+					<div className="flex space-x-3 pb-2">
 						<input type="checkbox" id="agree" />
 						<label htmlFor="agree" className="text-gray-600">
 							I agree with
@@ -119,7 +130,7 @@ const SignupPage = () => {
 							isSigningUp && "cursor-not-allowed"
 						}`}
 					>
-						<span>Login</span>
+						<span>Signup</span>
 						{isSigningUp && <MiniSpinner />}
 					</button>
 				</form>
