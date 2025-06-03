@@ -24,6 +24,7 @@ export interface Signup {
 	email: string;
 	password: string;
 	phone?: string;
+	role?: string;
 }
 
 export interface UpdatePassword {
