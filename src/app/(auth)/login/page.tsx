@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AuthLayout from "@/layout/AuthLayout";
 import toast from "react-hot-toast";
@@ -21,6 +21,8 @@ const LoginPage = () => {
 	const { register, handleSubmit, formState } = useForm<Login>();
 	const { errors } = formState;
 	const router = useRouter();
+	const searchParams = useSearchParams();
+	const redirect = searchParams.get("redirect") || "/";
 
 	const { mutate: login, isPending: isLoggingIn } = useMutation({
 		mutationFn: APILogin,
@@ -28,7 +30,7 @@ const LoginPage = () => {
 			setCookie("token", data.token, { ...TOKEN_COOKIE_CONFIG });
 			toast.success("Login successful");
 
-			router.push("/");
+			router.push(redirect as string);
 		},
 		onError: (err: AxiosError) => {
 			const errorMessage = (err.response?.data as { message: string }).message;
