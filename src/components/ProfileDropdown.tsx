@@ -38,9 +38,11 @@ const ProfileDropdown = ({ user }: { user: User | undefined }) => {
 						</div>
 					</div>
 				</DropdownItem>
-				<DropdownItem key="create-auction" onClick={() => router.push("/createAuction")}>
-					Create Auction
-				</DropdownItem>
+				{user?.role === "SELLER" ? (
+					<DropdownItem key="create-auction" onClick={() => router.push("/create-auction")}>
+						Create Auction
+					</DropdownItem>
+				) : null}
 				<DropdownItem key="view-profile" onClick={() => router.push("/profile/me")}>
 					View Profile
 				</DropdownItem>
