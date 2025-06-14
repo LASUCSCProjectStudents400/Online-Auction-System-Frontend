@@ -23,6 +23,15 @@ export interface Auction {
 		user: { id: string; name: string };
 	};
 }
+export interface CreateAuction {
+	title: string;
+	description: string;
+	categoryId: string;
+	image: FileList;
+	startingPrice: number;
+	startTime: string;
+	endTime: string;
+}
 
 export type SingleAuctionResponse = ApiResponse<{ auction: Auction }>;
 export type AuctionResponse = ApiResponse<{ auctions: Auction[] }>;
