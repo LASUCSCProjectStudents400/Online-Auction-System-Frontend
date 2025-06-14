@@ -18,6 +18,8 @@ export const APIVerifyEmail = async (token: string) =>
 // Auctions
 export const APIGetAuctions = async () => await $http.get("/v1/auctions").then((res) => res.data);
 export const APIGetAuctionById = async (id: string) => await $http.get(`/v1/auctions/${id}`).then((res) => res.data);
+export const APICreateAuction = async (data: FormData) =>
+	await $http.post("/v1/auctions/create", data).then((res) => res.data);
 
 // Bids
 export const APIPlaceBid = async (auctionId: string, amount: number) =>
