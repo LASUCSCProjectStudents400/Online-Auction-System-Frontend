@@ -61,7 +61,7 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 									{auctionData?.category.name}
 								</span>
 								<h1 className="lg:text-5xl md:text-4xl text-3xl font-bold my-5">{auctionData?.title}</h1>
-								<p className="text-lg">{auctionData?.description}</p>
+								<div className="text-lg" dangerouslySetInnerHTML={{ __html: auctionData.description }}></div>
 
 								<hr className="mt-5" />
 
