@@ -1,6 +1,6 @@
 "use client";
 
-import { APIForgotPassword, APILogout, APIResetPassword, APIUpdatePassword } from "@/http";
+import { APIForgotPassword, APILogout, APIResetPassword, APIUpdateMe, APIUpdatePassword } from "@/http";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { deleteCookie } from "cookies-next";
@@ -20,6 +20,27 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 			});
 
 			toast.success("Password updated successfully");
+		},
+		onError: (error: AxiosError) => {
+			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
+			toast.error(errorMessage);
+		},
+		onSettled: () => {
+			if (reset?.reset) {
+				reset.reset();
+			}
+		},
+	});
+
+	// Update Me
+	const { mutate: updateMe, isPending: isUpdatingMe } = useMutation({
+		mutationFn: APIUpdateMe,
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["user"],
+			});
+
+			toast.success("Updated successfully");
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
@@ -102,5 +123,7 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 		isPendingForgotPassword,
 		resetPassword,
 		isPendingResetPassword,
+		updateMe,
+		isUpdatingMe,
 	};
 };
