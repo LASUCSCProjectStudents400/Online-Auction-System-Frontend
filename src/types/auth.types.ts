@@ -26,7 +26,11 @@ export interface Signup {
 	phone?: string;
 	role?: string;
 }
-
+export interface UpdateUser {
+	name?: string;
+	email?: string;
+	phone?: string;
+}
 export interface UpdatePassword {
 	currentPassword: string;
 	newPassword: string;
