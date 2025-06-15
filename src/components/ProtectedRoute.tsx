@@ -11,7 +11,6 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
 	useEffect(() => {
 		const token = getCookie("token");
-		console.log("Token:", token);
 
 		if (!token) {
 			toast.error("You must be logged in to access this page.");
