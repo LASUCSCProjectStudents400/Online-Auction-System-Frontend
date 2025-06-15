@@ -1,18 +1,23 @@
 import React from "react";
 import Header from "./Header";
 import Profile from "./Profile";
+import ProtectedRoute from "./ProtectedRoute";
 
 const ProfileLayout = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<div>
+		<ProtectedRoute>
 			<Header />
 
-			<div className="flex lg:px-20 md:px-10 px-5 pt-36">
-				<Profile />
+			<div className="lg:px-20 md:px-10 px-5 pt-36 h-full bg-blue-50">
+				<h1 className="text-4xl mb-10">My Profile</h1>
 
-				<main className="w-2/3">{children}</main>
+				<div className="flex md:flex-row flex-col gap-5">
+					<Profile />
+
+					<main className="md:w-2/3 p-5 md:h-[calc(100vh-14rem)] md:overflow-scroll">{children}</main>
+				</div>
 			</div>
-		</div>
+		</ProtectedRoute>
 	);
 };
 
