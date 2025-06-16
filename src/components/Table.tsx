@@ -17,10 +17,9 @@ const Table = ({ tableColumn, data }: TableProps) => {
 				defaultSelectedKeys={["2"]}
 				color="secondary"
 				selectionMode="single"
-				className="text-left overflow-x-auto bg-blue-100 w-full"
+				className="text-left overflow-x-auto bg-blue-100 w-full text-nowrap"
 				classNames={{
-					wrapper: "bg-transparent border-none rounded-none min-w-[40rem] w-full", // Or whatever background you want
-					table: "bg-blue-400",
+					wrapper: "bg-transparent border-none rounded-none w-full",
 					thead: "bg-blue-100",
 					tbody: "bg-white",
 					tr: "hover:bg-blue-50",
