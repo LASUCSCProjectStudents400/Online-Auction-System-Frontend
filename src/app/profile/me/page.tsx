@@ -7,10 +7,8 @@ import UpdateDetails from "@/components/UpdateDetails";
 const MyProfile = () => {
 	return (
 		<ProfileLayout>
-			<div>
-				<UpdateDetails />
-				<ChangePassword />
-			</div>
+			<UpdateDetails />
+			<ChangePassword />
 		</ProfileLayout>
 	);
 };
