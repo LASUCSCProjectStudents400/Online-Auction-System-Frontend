@@ -5,7 +5,7 @@ import { useAuctions } from "@/hooks/useAuction";
 import { Slide } from "@/animated/Slide";
 
 const AvailableAuctions = () => {
-	const { auctions } = useAuctions();
+	const { auctions } = useAuctions({});
 	const auctionLength = auctions?.results;
 
 	return (
