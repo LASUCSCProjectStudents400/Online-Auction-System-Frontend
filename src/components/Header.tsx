@@ -74,13 +74,6 @@ const Header = () => {
 				</div>
 			)}
 
-			{/* Profile Dropdown */}
-			{user?.data.user && (
-				<div className="hover:text-primary hidden sm:block font-semibold">
-					<ProfileDropdown user={user?.data.user} />
-				</div>
-			)}
-
 			{/* =========== Mobile Menu ============ */}
 			<nav
 				className={`${
@@ -109,25 +102,36 @@ const Header = () => {
 						);
 					})}
 				</ul>
-				<div className="flex flex-col w-full gap-y-3 mt-auto text-center text-lg">
-					<Link href="/login" className="w-full text-primary py-3 font-medium">
-						Login
-					</Link>
 
-					<Link href="/signup" className="py-3 w-full bg-primary rounded-md text-white">
-						Sign Up
-					</Link>
-				</div>
+				{!user?.data.user && (
+					<div className="flex flex-col w-full gap-y-3 mt-auto text-center text-lg">
+						<Link href="/login" className="w-full text-primary py-3 font-medium">
+							Login
+						</Link>
+
+						<Link href="/signup" className="py-3 w-full bg-primary rounded-md text-white">
+							Sign Up
+						</Link>
+					</div>
+				)}
 			</nav>
 
-			{/* Menu Icon */}
-			{!showNav && (
-				<HiOutlineMenuAlt3
-					className="sm:hidden cursor-pointer text-primary"
-					size={30}
-					onClick={() => setShowNav(true)}
-				/>
-			)}
+			<div className="flex items-center space-x-3">
+				{/* Profile Dropdown */}
+				{user?.data.user && (
+					<div className="hover:text-primary font-semibold">
+						<ProfileDropdown user={user?.data.user} />
+					</div>
+				)}
+				{/* Menu Icon */}
+				{!showNav && (
+					<HiOutlineMenuAlt3
+						className="sm:hidden cursor-pointer text-primary"
+						size={30}
+						onClick={() => setShowNav(true)}
+					/>
+				)}
+			</div>
 		</header>
 	);
 };
