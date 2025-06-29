@@ -6,7 +6,7 @@ import AuctionCard from "@/components/AuctionCard";
 import CustomLayout from "@/components/CustomLayout";
 
 const AuctionsPage = () => {
-	const { auctions, isLoadingAuctions, auctionsError } = useAuctions();
+	const { auctions, isLoadingAuctions, auctionsError } = useAuctions({});
 
 	// Number of skeleton cards to show while loading
 	const skeletonCount = 3;
