@@ -16,7 +16,7 @@ import { useCountdown } from "@/hooks/useCountDown";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
-	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions(params.id);
+	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions({auctionId: params.id});
 
 	const auctionData = auction?.data.auction;
 	const timeRemaining = useCountdown(auctionData?.endTime as string);
