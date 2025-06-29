@@ -6,7 +6,7 @@ import AuctionCardSkeleton from "./AuctionCardSkeleton";
 import { Slide } from "@/animated/Slide";
 
 const Products = () => {
-	const { auctions, isLoadingAuctions, auctionsError } = useAuctions();
+	const { auctions, isLoadingAuctions, auctionsError } = useAuctions({});
 
 	// Number of skeleton cards to show while loading
 	const skeletonCount = 3;
