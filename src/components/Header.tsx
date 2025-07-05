@@ -64,13 +64,20 @@ const Header = () => {
 			</nav>
 
 			{!user?.data.user && (
-				<div className="flex items-center gap-3">
+				<div className="sm:flex items-center gap-3 hidden">
 					<Link href="/login" className="text-primary font-semibold">
 						Login
 					</Link>
 					<Link href="/signup" className="bg-primary text-white rounded-md px-4 py-2">
 						Sign Up
 					</Link>
+				</div>
+			)}
+
+			{/* Profile Dropdown */}
+			{user?.data.user && (
+				<div className="hover:text-primary font-semibold">
+					<ProfileDropdown user={user?.data.user} />
 				</div>
 			)}
 
@@ -116,22 +123,14 @@ const Header = () => {
 				)}
 			</nav>
 
-			<div className="flex items-center space-x-3">
-				{/* Profile Dropdown */}
-				{user?.data.user && (
-					<div className="hover:text-primary font-semibold">
-						<ProfileDropdown user={user?.data.user} />
-					</div>
-				)}
-				{/* Menu Icon */}
-				{!showNav && (
-					<HiOutlineMenuAlt3
-						className="sm:hidden cursor-pointer text-primary"
-						size={30}
-						onClick={() => setShowNav(true)}
-					/>
-				)}
-			</div>
+			{/* Menu Icon */}
+			{!showNav && (
+				<HiOutlineMenuAlt3
+					className="sm:hidden cursor-pointer text-primary"
+					size={30}
+					onClick={() => setShowNav(true)}
+				/>
+			)}
 		</header>
 	);
 };
