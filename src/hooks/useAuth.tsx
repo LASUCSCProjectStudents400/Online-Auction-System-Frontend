@@ -6,8 +6,10 @@ import { AxiosError } from "axios";
 import { deleteCookie } from "cookies-next";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { useUser } from "./useUser";
 
 export const useAuth = (reset?: { reset?: () => void }) => {
+	const { user } = useUser();
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
@@ -103,6 +105,15 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 			deleteCookie("token");
 
 			toast.success("Logged out successfully");
+
+			if (user?.data.user.role === "SELLER") {
+				router.replace("/seller/login");
+			} else if (user?.data.user.role === "BIDDER") {
+				router.replace("/login");
+			} else if (user?.data.user.role === "ADMIN") {
+				router.replace("/admin/login");
+			}
+
 			router.replace("/login");
 		},
 		onError: (error: AxiosError) => {
