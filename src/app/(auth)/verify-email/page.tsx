@@ -1,6 +1,7 @@
 "use client";
 
 import { APIVerifyEmail } from "@/http";
+import { User } from "@/types/auth.types";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import Image from "next/image";
@@ -15,9 +16,16 @@ const VerifyEmail = () => {
 
 	const { mutate: verifyEmail, isPending: isVerifyingEmail } = useMutation({
 		mutationFn: APIVerifyEmail,
-		onSuccess: () => {
+		onSuccess: (data: { user: User }) => {
 			toast.success("Email verified successfully!");
-			router.push("/login");
+
+			if (data.user.role === "SELLER") {
+				router.push("/seller/login");
+			} else if (data.user.role === "BIDDER") {
+				router.push("/login");
+			} else if (data.user.role === "ADMIN") {
+				router.push("/admin/login");
+			}
 		},
 		onError: (err: AxiosError) => {
 			const errorMessage = (err.response?.data as { message: string }).message;
