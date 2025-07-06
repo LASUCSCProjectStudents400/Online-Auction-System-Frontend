@@ -11,7 +11,7 @@ import Link from "next/link";
 import AuthLayout from "@/layout/AuthLayout";
 import toast from "react-hot-toast";
 import { APILogin } from "@/http";
-import { Login } from "@/types/auth.types";
+import { Login, User } from "@/types/auth.types";
 import MiniSpinner from "@/ui/MiniSpinner";
 import { setCookie } from "cookies-next";
 import { TOKEN_COOKIE_CONFIG } from "@/lib/token";
@@ -26,7 +26,13 @@ const LoginPage = () => {
 
 	const { mutate: login, isPending: isLoggingIn } = useMutation({
 		mutationFn: APILogin,
-		onSuccess: (data: { status: string; token: string }) => {
+		onSuccess: (data: { status: string; token: string; user: User }) => {
+			// Set cookie only if the user is a BIDDER
+			if (data.user.role !== "BIDDER") {
+				toast.error("This account is not a bidder account, please login with a bidder account.");
+				return;
+			}
+
 			setCookie("token", data.token, { ...TOKEN_COOKIE_CONFIG });
 			toast.success("Login successful");
 
