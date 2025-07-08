@@ -113,8 +113,6 @@ export const useAuth = (reset?: { reset?: () => void }) => {
 			} else if (user?.data.user.role === "ADMIN") {
 				router.replace("/admin/login");
 			}
-
-			router.replace("/login");
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage = (error.response?.data as { message: string }).message || "Something went wrong";
