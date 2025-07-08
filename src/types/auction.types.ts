@@ -21,7 +21,7 @@ export interface Auction {
 		userId: string;
 		auctionId: string;
 		user: { id: string; name: string };
-	};
+	}[];
 }
 export interface CreateAuction {
 	title: string;
