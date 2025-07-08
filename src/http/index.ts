@@ -18,8 +18,20 @@ export const APIVerifyEmail = async (token: string) =>
 	await $http.get(`/v1/users/verifyEmail/${token}`).then((res) => res.data);
 
 // Auctions
-export const APIGetAuctions = async (categoryName?: string) =>
-	await $http.get(`/v1/auctions${categoryName ? `?category=${categoryName}` : ""}`).then((res) => res.data);
+// export const APIGetAuctions = async (categoryName?: string, sellerId?: string) =>
+// 	await $http
+// 		.get(`/v1/auctions${categoryName ? `?category=${categoryName}` : ""}${sellerId ? `?sellerId=${sellerId}` : ""}`)
+// 		.then((res) => res.data);
+export const APIGetAuctions = async (categoryName?: string, sellerId?: string) => {
+	const queryParams = new URLSearchParams();
+
+	if (categoryName) queryParams.append("category", categoryName);
+	if (sellerId) queryParams.append("sellerId", sellerId);
+
+	const queryString = queryParams.toString();
+
+	return await $http.get(`/v1/auctions${queryString ? `?${queryString}` : ""}`).then((res) => res.data);
+};
 
 export const APIGetAuctionById = async (id: string) => await $http.get(`/v1/auctions/${id}`).then((res) => res.data);
 export const APICreateAuction = async (data: FormData) =>
