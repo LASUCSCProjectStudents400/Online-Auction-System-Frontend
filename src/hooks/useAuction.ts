@@ -2,14 +2,22 @@ import { APIGetAuctionById, APIGetAuctions } from "@/http";
 import { AuctionResponse, SingleAuctionResponse } from "@/types/auction.types";
 import { useQuery } from "@tanstack/react-query";
 
-export const useAuctions = ({ auctionId, categoryName }: { auctionId?: string; categoryName?: string }) => {
+export const useAuctions = ({
+	auctionId,
+	categoryName,
+	sellerId,
+}: {
+	auctionId?: string;
+	categoryName?: string;
+	sellerId?: string;
+}) => {
 	const {
 		data: auctions,
 		isLoading: isLoadingAuctions,
 		error: auctionsError,
 	} = useQuery<AuctionResponse>({
-		queryKey: categoryName ? ["auctions", categoryName] : ["auctions"],
-		queryFn: () => APIGetAuctions(categoryName),
+		queryKey: categoryName || sellerId ? ["auctions", { categoryName, sellerId }] : ["auctions"],
+		queryFn: () => APIGetAuctions(categoryName, sellerId),
 		enabled: !auctionId, // Only fetch auctions if auctionId is not provided
 	});
 
