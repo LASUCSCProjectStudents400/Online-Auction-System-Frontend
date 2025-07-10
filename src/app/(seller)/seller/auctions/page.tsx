@@ -24,7 +24,7 @@ const YourAuctions = () => {
 			) : (
 				<div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-4">
 					{auctions?.data.auctions.map((auction, index) => (
-						<AuctionCard key={auction.id} auction={auction} index={index} />
+						<AuctionCard key={auction.id} auction={auction} index={index} isSeller={true} />
 					))}
 				</div>
 			)}
