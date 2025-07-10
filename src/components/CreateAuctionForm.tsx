@@ -33,7 +33,7 @@ const CreateAuctionForm = () => {
 	const { categories, isLoadingCategories } = useCategory();
 	const [description, setDescription] = React.useState("");
 
-	const { register, handleSubmit, formState, watch } = useForm<CreateAuction>();
+	const { register, handleSubmit, formState, watch, reset } = useForm<CreateAuction>();
 	const { errors } = formState;
 
 	// Watch start time to set minimum end time
@@ -44,6 +44,7 @@ const CreateAuctionForm = () => {
 		onSuccess: () => {
 			toast.success("Auction created successfully");
 			router.push("/auctions");
+			reset();
 		},
 		onError: (err: AxiosError) => {
 			const errorMessage = (err.response?.data as { message: string }).message;
