@@ -2,8 +2,10 @@
 
 import React from "react";
 import { useAuctions } from "@/hooks/useAuction";
-import { FaBox, FaGavel, FaDollarSign, FaUsers } from "react-icons/fa";
+import { FaBox, FaGavel, FaUsers } from "react-icons/fa";
 import { useUser } from "@/hooks/useUser";
+import { currencyFormatter } from "@/utils";
+import { FaNairaSign } from "react-icons/fa6";
 
 const SellerDashboard = () => {
 	const { user } = useUser();
@@ -18,7 +20,11 @@ const SellerDashboard = () => {
 	const stats = [
 		{ title: "Total Auctions", value: auctions?.data.auctions.length || 0, icon: <FaBox className="text-2xl" /> },
 		{ title: "Live Auctions", value: activeAuctions?.length || 0, icon: <FaGavel className="text-2xl" /> },
-		{ title: "Total Revenue", value: totalRevenue || 0, icon: <FaDollarSign className="text-2xl" /> },
+		{
+			title: "Total Revenue",
+			value: currencyFormatter(totalRevenue || 0),
+			icon: <FaNairaSign className="text-2xl" />,
+		},
 		{ title: "Total Bids", value: totalBids || 0, icon: <FaUsers className="text-2xl" /> },
 	];
 
