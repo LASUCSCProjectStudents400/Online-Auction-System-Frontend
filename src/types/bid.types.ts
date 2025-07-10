@@ -19,12 +19,8 @@ export interface Bid {
 		createdAt: string;
 		currentPrice: number;
 		highestBidderId: string | null;
+		sellerId: string;
 	};
-}
-
-export interface BidHistoryResponse {
-	status: string;
-	data: Bid[];
 }
 
 export interface BidHistoryResponse {
