@@ -8,7 +8,7 @@ import React from "react";
 import { FaAngleRight, FaRegClock } from "react-icons/fa6";
 import { GoTag } from "react-icons/go";
 
-const AuctionCard = ({ auction, index }: { auction: Auction; index?: number }) => {
+const AuctionCard = ({ auction, index, isSeller }: { auction: Auction; index?: number; isSeller?: boolean }) => {
 	const timeRemaining = useCountdown(auction.endTime);
 
 	return (
@@ -75,7 +75,10 @@ const AuctionCard = ({ auction, index }: { auction: Auction; index?: number }) =
 						<p className="font-medium text-gray-500 mt-2">{auction.seller.name}</p>
 					</div>
 
-					<Link href={`/auctions/${auction.id}`} className="text-primary font-medium flex items-center space-x-2">
+					<Link
+						href={`${isSeller ? "/seller/auctions" : "/auctions"}/${auction.id}`}
+						className="text-primary font-medium flex items-center space-x-2"
+					>
 						<span>View</span>
 						<FaAngleRight />
 					</Link>
