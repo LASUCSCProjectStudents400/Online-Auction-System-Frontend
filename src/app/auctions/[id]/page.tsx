@@ -16,7 +16,7 @@ import { useCountdown } from "@/hooks/useCountDown";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
 const AuctionIdPage = ({ params }: { params: { id: string } }) => {
-	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions({auctionId: params.id});
+	const { auction, isLoadingSingleAuction, singleAuctionError } = useAuctions({ auctionId: params.id });
 
 	const auctionData = auction?.data.auction;
 	const timeRemaining = useCountdown(auctionData?.endTime as string);
@@ -81,7 +81,7 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 								<hr className="mt-5" />
 
 								<Modal
-									modalOpenTitle="Place Bid"
+									modalOpenTitle={auctionData?.status === "LIVE" ? "Place Bid" : "Ended"}
 									modalTitle="Place a Bid"
 									isLoading={isPlacingBid}
 									onSubmit={handleSubmit(onSubmit)}
