@@ -16,12 +16,9 @@ export const APIResetPassword = async (data: { password: string; resetToken: str
 	await $http.patch(`/v1/users/resetPassword/${data.resetToken}`, data).then((res) => res.data);
 export const APIVerifyEmail = async (token: string) =>
 	await $http.get(`/v1/users/verifyEmail/${token}`).then((res) => res.data);
+export const APIGetWonAuctions = async () => await $http.get("/v1/users/wonAuctions").then((res) => res.data);
 
 // Auctions
-// export const APIGetAuctions = async (categoryName?: string, sellerId?: string) =>
-// 	await $http
-// 		.get(`/v1/auctions${categoryName ? `?category=${categoryName}` : ""}${sellerId ? `?sellerId=${sellerId}` : ""}`)
-// 		.then((res) => res.data);
 export const APIGetAuctions = async (categoryName?: string, sellerId?: string) => {
 	const queryParams = new URLSearchParams();
 
@@ -36,6 +33,8 @@ export const APIGetAuctions = async (categoryName?: string, sellerId?: string) =
 export const APIGetAuctionById = async (id: string) => await $http.get(`/v1/auctions/${id}`).then((res) => res.data);
 export const APICreateAuction = async (data: FormData) =>
 	await $http.post("/v1/auctions/create", data).then((res) => res.data);
+export const APIDeleteAuction = async (auctionId: string) =>
+	await $http.delete(`/v1/auctions/${auctionId}`).then((res) => res.data);
 
 // Bids
 export const APIPlaceBid = async (auctionId: string, amount: number) =>
