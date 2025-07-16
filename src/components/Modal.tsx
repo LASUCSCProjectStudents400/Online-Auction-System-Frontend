@@ -14,7 +14,13 @@ export default function ModalComponent({ modalTitle, modalBody, modalOpenTitle, 
 
 	return (
 		<>
-			<Button onPress={onOpen} className="bg-primary text-white w-full p-3 rounded-md">
+			<Button
+				onPress={onOpen}
+				className={`bg-primary text-white w-full p-3 rounded-md ${
+					modalOpenTitle === "Ended" ? "bg-gray-400 cursor-not-allowed" : ""
+				}`}
+				disabled={modalOpenTitle === "Ended"}
+			>
 				{modalOpenTitle}
 			</Button>
 
