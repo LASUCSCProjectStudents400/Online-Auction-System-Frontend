@@ -32,6 +32,13 @@ export interface CreateAuction {
 	startTime: string;
 	endTime: string;
 }
+export interface WonAuction {
+	status: string;
+	results: number;
+	data: {
+		wonAuctions: Auction[];
+	};
+}
 
 export type SingleAuctionResponse = ApiResponse<{ auction: Auction }>;
 export type AuctionResponse = ApiResponse<{ auctions: Auction[] }>;
