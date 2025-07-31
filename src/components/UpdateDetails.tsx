@@ -39,8 +39,6 @@ const UpdateDetails = () => {
 		}
 		// Note: Email is disabled, so we don't include it
 
-		console.log("Changed fields:", changedFields);
-
 		// Only make API call if there are actual changes
 		if (Object.keys(changedFields).length > 0) {
 			updateMe(changedFields);
