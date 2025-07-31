@@ -4,7 +4,7 @@ import Footer from "./Footer";
 
 const CustomLayout = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<div>
+		<div className="bg-blue-50">
 			<Header />
 			{children}
 			<Footer />
