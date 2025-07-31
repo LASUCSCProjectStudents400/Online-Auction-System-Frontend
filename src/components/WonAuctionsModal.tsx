@@ -5,6 +5,7 @@ import { useAuctions } from "@/hooks/useAuction";
 import { Modal, ModalContent, ModalHeader } from "@heroui/react";
 import MiniSpinner from "@/ui/MiniSpinner";
 import { currencyFormatter } from "@/utils";
+import { AxiosError } from "axios";
 
 const WonAuctionsModal = ({
 	showWonAuctions,
@@ -13,7 +14,7 @@ const WonAuctionsModal = ({
 	showWonAuctions: boolean;
 	setShowWonAuctions: (show: boolean) => void;
 }) => {
-	const { wonAuctions, isLoadingWonAuctions } = useAuctions({});
+	const { wonAuctions, isLoadingWonAuctions, wonAuctionsError } = useAuctions({});
 
 	return (
 		<Modal isOpen={showWonAuctions} onOpenChange={setShowWonAuctions} size="2xl">
@@ -27,11 +28,15 @@ const WonAuctionsModal = ({
 						<MiniSpinner />
 					</div>
 				)}
-				{wonAuctions && wonAuctions.data.wonAuctions.length === 0 && (
+				{wonAuctionsError && (
 					<div className="flex flex-col items-center py-12">
-						<p className="text-gray-500 text-lg">No won auctions found</p>
+						<p className="text-lg">
+							{((wonAuctionsError as AxiosError).response?.data as { message: string }).message ||
+								"No won auctions found."}
+						</p>
 					</div>
 				)}
+
 				{wonAuctions && wonAuctions.data.wonAuctions.length > 0 && (
 					<div className="flex flex-col gap-4 py-4">
 						{wonAuctions.data.wonAuctions.map((auction) => (
@@ -55,9 +60,9 @@ const WonAuctionsModal = ({
 											View Details
 										</button>
 									</Link>
-									<Link href={`/makePayment/${auction.id}`}>
+									<Link href={`/checkout/${auction.id}`}>
 										<button className="text-white bg-primary hover:bg-primary/90 font-medium py-2 px-5 rounded-md transition-colors duration-200">
-											Make Payment
+											Checkout
 										</button>
 									</Link>
 								</div>
