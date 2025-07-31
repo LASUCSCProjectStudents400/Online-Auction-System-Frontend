@@ -36,7 +36,6 @@ const SellerSignupPage = () => {
 	});
 
 	const onSubmit = (data: Signup) => {
-		console.log(data);
 		signup({ ...data, role: "SELLER" });
 	};
 
