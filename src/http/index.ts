@@ -1,5 +1,7 @@
 import { UpdatePassword, Login, Signup, UpdateUser } from "@/types/auth.types";
 import $http from "./xhr";
+import { CreateOrder } from "@/types/order.types";
+import { MakePayment } from "@/types/payment.types";
 
 // Auth
 export const APIGetUser = async () => await $http.get("/v1/users/me").then((res) => res.data);
@@ -45,3 +47,10 @@ export const APIGetBidHistory = async () => await $http.get("/v1/bids/history").
 
 // Categories
 export const APIGetCategories = async () => await $http.get("/v1/categories").then((res) => res.data);
+
+// Orders
+export const APICreateOrder = async (data: CreateOrder) => await $http.post("/v1/orders", data).then((res) => res.data);
+
+// Payment
+export const APIInitializePayment = async (data: MakePayment) =>
+	await $http.post("/v1/initialize-payment", data).then((res) => res.data);
