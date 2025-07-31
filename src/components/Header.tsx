@@ -84,9 +84,11 @@ const Header = () => {
 					<div className="relative cursor-pointer" onClick={() => setShowWonAuctions(true)}>
 						<FaRegBell size={20} className="text-primary" />
 
-						<span className="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-semibold absolute -top-2 -right-2">
-							{wonAuctions?.data.wonAuctions.length || 0}
-						</span>
+						{wonAuctions?.data.wonAuctions.length && (
+							<span className="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-semibold absolute -top-2 -right-2">
+								{wonAuctions?.data.wonAuctions.length}
+							</span>
+						)}
 					</div>
 
 					{showWonAuctions && (
