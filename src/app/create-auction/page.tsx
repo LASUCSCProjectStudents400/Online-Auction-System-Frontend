@@ -1,20 +1,23 @@
 "use client";
 
-import CustomLayout from "@/components/CustomLayout";
-import ProtectedRoute from "@/components/ProtectedRoute";
 import React from "react";
-
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
-import { useForm } from "react-hook-form";
-import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import toast from "react-hot-toast";
+import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
+import { useMutation } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
+
 import { CreateAuction } from "@/types/auction.types";
 import { APICreateAuction } from "@/http";
-import MiniSpinner from "@/ui/MiniSpinner";
 import { useCategory } from "@/hooks/useCategory";
+
+import CustomLayout from "@/components/CustomLayout";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import MiniSpinner from "@/ui/MiniSpinner";
+
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+import "react-quill/dist/quill.snow.css";
 
 const modules = {
 	toolbar: [
