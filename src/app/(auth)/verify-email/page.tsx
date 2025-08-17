@@ -5,12 +5,12 @@ import { User } from "@/types/auth.types";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 
-const VerifyEmail = () => {
-	const token = useSearchParams().get("token");
+const VerifyEmail = ({ searchParams }: { searchParams: { token?: string } }) => {
+	const token = searchParams.token || "";
 	const router = useRouter();
 	const hasVerified = useRef(false);
 

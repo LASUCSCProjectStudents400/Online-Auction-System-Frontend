@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCategory } from "@/hooks/useCategory";
 import { useAuctions } from "@/hooks/useAuction";
 
@@ -10,10 +10,9 @@ import AllProducts from "@/components/AllProducts";
 import MiniSpinner from "@/ui/MiniSpinner";
 import { AxiosError } from "axios";
 
-const CategoriesPage = () => {
+const CategoriesPage = ({ searchParams }: { searchParams: { category?: string } }) => {
 	const router = useRouter();
-	const searchParams = useSearchParams();
-	const category = searchParams.get("category") || "";
+	const category = searchParams.category || "";
 
 	const { categories, isLoadingCategories, errorCategories } = useCategory();
 	const { auctions, isLoadingAuctions, auctionsError } = useAuctions({ categoryName: category });
@@ -35,7 +34,7 @@ const CategoriesPage = () => {
 							<>
 								<li
 									className={`py-2 px-3 hover:bg-blue-200 rounded-md cursor-pointer font-medium mb-2 ${
-										!searchParams.get("category") && "bg-blue-200"
+										!searchParams.category && "bg-blue-200"
 									}`}
 									onClick={() => router.push("/categories")}
 								>
@@ -45,7 +44,7 @@ const CategoriesPage = () => {
 									<li
 										key={category.id}
 										className={`py-2 px-3 hover:bg-blue-200 rounded-md cursor-pointer font-medium mb-2 ${
-											category.name === searchParams.get("category") ? "bg-blue-200" : ""
+											category.name === searchParams.category ? "bg-blue-200" : ""
 										}`}
 										onClick={() => router.push(`/categories?category=${category.name}`)}
 									>

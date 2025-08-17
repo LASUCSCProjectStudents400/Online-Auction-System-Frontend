@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AuthLayout from "@/layout/AuthLayout";
 import toast from "react-hot-toast";
@@ -16,13 +16,12 @@ import MiniSpinner from "@/ui/MiniSpinner";
 import { setCookie } from "cookies-next";
 import { TOKEN_COOKIE_CONFIG } from "@/lib/token";
 
-const SellerLogin = () => {
+const SellerLogin = ({ searchParams }: { searchParams: { redirect?: string } }) => {
 	const [showPassword, setShowPassword] = useState(true);
 	const { register, handleSubmit, formState } = useForm<Login>();
 	const { errors } = formState;
 	const router = useRouter();
-	const searchParams = useSearchParams();
-	const redirect = searchParams.get("redirect") || "/seller";
+	const redirect = searchParams.redirect || "/seller";
 
 	const { mutate: login, isPending: isLoggingIn } = useMutation({
 		mutationFn: APILogin,

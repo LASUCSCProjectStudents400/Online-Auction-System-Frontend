@@ -3,7 +3,7 @@
 import React from "react";
 import { useUser } from "@/hooks/useUser";
 import ProfileDropdown from "./ProfileDropdown";
-import { FaBell } from "react-icons/fa";
+// import { FaBell } from "react-icons/fa";
 
 const SellerHeader = () => {
 	const { user } = useUser();
@@ -22,12 +22,12 @@ const SellerHeader = () => {
 
 				<div className="flex items-center space-x-6">
 					{/* Notifications */}
-					<button className="relative text-gray-600 hover:text-primary transition-colors">
+					{/* <button className="relative text-gray-600 hover:text-primary transition-colors">
 						<FaBell size={20} />
 						<span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">
 							3
 						</span>
-					</button>
+					</button> */}
 
 					{/* Profile */}
 					{user?.data.user && (

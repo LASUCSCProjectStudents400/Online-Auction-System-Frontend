@@ -1,15 +1,14 @@
 "use client";
+
 import { useForm } from "react-hook-form";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import AuthLayout from "@/layout/AuthLayout";
-import { useSearchParams } from "next/navigation";
 import MiniSpinner from "@/ui/MiniSpinner";
 
-const ResetPasswordPage = () => {
-	const searchParams = useSearchParams();
+const ResetPasswordPage = ({ searchParams }: { searchParams: { resetToken?: string } }) => {
 	const {
 		register,
 		handleSubmit,
@@ -18,10 +17,10 @@ const ResetPasswordPage = () => {
 	} = useForm<{ password: string }>();
 	const { resetPassword, isPendingResetPassword } = useAuth({ reset });
 	const [showPassword, setShowPassword] = useState(true);
-	const resetToken = searchParams.get("resetToken");
+	const resetToken = searchParams.resetToken || "";
 
 	const onSubmit = (data: { password: string }) => {
-		resetPassword({ password: data.password, resetToken: resetToken || "" });
+		resetPassword({ password: data.password, resetToken: resetToken });
 	};
 
 	return (
