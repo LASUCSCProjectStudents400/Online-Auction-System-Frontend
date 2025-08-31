@@ -81,7 +81,13 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 								<hr className="mt-5" />
 
 								<Modal
-									modalOpenTitle={auctionData?.status === "LIVE" ? "Place Bid" : "Ended"}
+									modalOpenTitle={
+										auctionData?.status === "LIVE"
+											? "Place a Bid"
+											: auctionData.status === "UPCOMING"
+											? "Auction Not Started"
+											: "Auction Ended"
+									}
 									modalTitle="Place a Bid"
 									isLoading={isPlacingBid}
 									onSubmit={handleSubmit(onSubmit)}
