@@ -25,7 +25,7 @@ const WonAuctionsModal = ({
 
 				{isLoadingWonAuctions && (
 					<div className="flex justify-center py-8">
-						<MiniSpinner />
+						<MiniSpinner color="#2e5bff" size="30" />
 					</div>
 				)}
 				{wonAuctionsError && (
