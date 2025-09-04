@@ -1,6 +1,7 @@
 export interface MakePayment {
 	email: string;
 	amount: number;
+	orderId: string;
 }
 
 export interface PaymentResponse {
