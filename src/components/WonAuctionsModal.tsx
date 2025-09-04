@@ -1,11 +1,11 @@
 import React from "react";
 import Link from "next/link";
 
-import { useAuctions } from "@/hooks/useAuction";
 import { Modal, ModalContent, ModalHeader } from "@heroui/react";
 import MiniSpinner from "@/ui/MiniSpinner";
 import { currencyFormatter } from "@/utils";
 import { AxiosError } from "axios";
+import { useWonAuctions } from "@/hooks/useWonAuction";
 
 const WonAuctionsModal = ({
 	showWonAuctions,
@@ -14,7 +14,8 @@ const WonAuctionsModal = ({
 	showWonAuctions: boolean;
 	setShowWonAuctions: (show: boolean) => void;
 }) => {
-	const { wonAuctions, isLoadingWonAuctions, wonAuctionsError } = useAuctions({});
+	const { wonAuctions, wonAuctionsCount, isLoadingWonAuctions, wonAuctionsError } = useWonAuctions();
+	console.log("wonAuctions", wonAuctions);
 
 	return (
 		<Modal isOpen={showWonAuctions} onOpenChange={setShowWonAuctions} size="2xl">
@@ -37,12 +38,12 @@ const WonAuctionsModal = ({
 					</div>
 				)}
 
-				{wonAuctions && wonAuctions.data.wonAuctions.length > 0 && (
+				{wonAuctions && wonAuctionsCount > 0 && (
 					<div className="flex flex-col gap-4 py-4">
-						{wonAuctions.data.wonAuctions.map((auction) => (
+						{wonAuctions.map((auction) => (
 							<div
 								key={auction.id}
-								className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200"
+								className="flex flex-col gap-y-3 p-4 bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200"
 							>
 								<div className="mb-4 md:mb-0">
 									<h3 className="text-xl font-semibold text-gray-800 mb-2">{auction.title}</h3>
