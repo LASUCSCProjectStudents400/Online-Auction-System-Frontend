@@ -35,9 +35,7 @@ export interface CreateAuction {
 export interface WonAuction {
 	status: string;
 	results: number;
-	data: {
-		wonAuctions: Auction[];
-	};
+	data: Auction[];
 }
 
 export type SingleAuctionResponse = ApiResponse<{ auction: Auction }>;
