@@ -1,16 +1,28 @@
 import { APICreateOrder, APIInitializePayment } from "@/http";
 import { PaymentResponse } from "@/types/payment.types";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { useUser } from "./useUser";
 
 export const useOrder = () => {
 	const router = useRouter();
+	const { user } = useUser();
+	const userData = user?.data.user;
+	const queryClient = useQueryClient();
+
 	const { mutate: createOrder, isPending: isCreatingOrder } = useMutation({
 		mutationFn: APICreateOrder,
-		onSuccess: () => {
+		onSuccess: (orderResponse) => {
 			toast.success("Order created successfully");
+
+			// After order is created, initialize payment with order ID
+			initPayment({
+				amount: orderResponse.data.amount,
+				email: userData?.email as string,
+				orderId: orderResponse.data.id, // Pass order ID
+			});
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage = (error.response?.data as { message: string })?.message || "Failed to create order";
@@ -25,11 +37,14 @@ export const useOrder = () => {
 			toast.success(data.message || "Payment initialized successfully");
 			const newTab = window.open(data.data.authorization_url, "_blank");
 
+			localStorage.setItem("paymentReference", data.data.reference);
+
 			if (!newTab || newTab.closed) {
 				window.location.href = data.data.authorization_url;
 			} else {
 				router.push("/auctions");
 			}
+			queryClient.invalidateQueries({ queryKey: ["wonAuctions"] });
 		},
 		onError: (error: AxiosError) => {
 			const errorMessage = (error.response?.data as { message: string })?.message || "Failed to initialize payment";
