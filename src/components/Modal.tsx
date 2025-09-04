@@ -2,7 +2,7 @@ import MiniSpinner from "@/ui/MiniSpinner";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@heroui/react";
 
 interface ModalProps {
-	modalOpenTitle: string;
+	modalOpenTitle: string | React.ReactNode;
 	modalTitle: string;
 	modalBody: React.ReactNode;
 	isLoading?: boolean;
@@ -17,9 +17,17 @@ export default function ModalComponent({ modalTitle, modalBody, modalOpenTitle, 
 			<Button
 				onPress={onOpen}
 				className={`bg-primary text-white w-full p-3 rounded-md ${
-					modalOpenTitle === "Ended" ? "bg-gray-400 cursor-not-allowed" : ""
+					modalOpenTitle === "Auction Not Started" ||
+					modalOpenTitle === "Auction Ended" ||
+					modalOpenTitle === "Auction Cancelled"
+						? "bg-gray-400 cursor-not-allowed"
+						: "hover:bg-blue-600"
 				}`}
-				disabled={modalOpenTitle === "Ended"}
+				disabled={
+					modalOpenTitle === "Auction Not Started" ||
+					modalOpenTitle === "Auction Ended" ||
+					modalOpenTitle === "Auction Cancelled"
+				}
 			>
 				{modalOpenTitle}
 			</Button>
