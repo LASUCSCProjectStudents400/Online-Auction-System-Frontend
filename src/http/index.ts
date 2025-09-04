@@ -53,4 +53,6 @@ export const APICreateOrder = async (data: CreateOrder) => await $http.post("/v1
 
 // Payment
 export const APIInitializePayment = async (data: MakePayment) =>
-	await $http.post("/v1/initialize-payment", data).then((res) => res.data);
+	await $http.post("/v1/payments/initialize-payment", data).then((res) => res.data);
+export const APIVerifyPayment = async (reference: string) =>
+	await $http.get(`/v1/payments/verify/${reference}`).then((res) => res.data);
