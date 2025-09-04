@@ -15,7 +15,6 @@ const WonAuctionsModal = ({
 	setShowWonAuctions: (show: boolean) => void;
 }) => {
 	const { wonAuctions, wonAuctionsCount, isLoadingWonAuctions, wonAuctionsError } = useWonAuctions();
-	console.log("wonAuctions", wonAuctions);
 
 	return (
 		<Modal isOpen={showWonAuctions} onOpenChange={setShowWonAuctions} size="2xl">
