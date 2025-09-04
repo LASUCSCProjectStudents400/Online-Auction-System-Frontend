@@ -86,7 +86,9 @@ const AuctionIdPage = ({ params }: { params: { id: string } }) => {
 											? "Place a Bid"
 											: auctionData.status === "UPCOMING"
 											? "Auction Not Started"
-											: "Auction Ended"
+											: auctionData.status === "ENDED"
+											? "Auction Ended"
+											: "Auction Cancelled"
 									}
 									modalTitle="Place a Bid"
 									isLoading={isPlacingBid}
