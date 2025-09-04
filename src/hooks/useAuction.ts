@@ -1,5 +1,5 @@
-import { APIDeleteAuction, APIGetAuctionById, APIGetAuctions, APIGetWonAuctions } from "@/http";
-import { AuctionResponse, SingleAuctionResponse, WonAuction } from "@/types/auction.types";
+import { APIDeleteAuction, APIGetAuctionById, APIGetAuctions } from "@/http";
+import { AuctionResponse, SingleAuctionResponse } from "@/types/auction.types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import toast from "react-hot-toast";
@@ -25,14 +25,15 @@ export const useAuctions = ({
 		enabled: !auctionId, // Only fetch auctions if auctionId is not provided
 	});
 
-	const {
-		data: wonAuctions,
-		isLoading: isLoadingWonAuctions,
-		error: wonAuctionsError,
-	} = useQuery<WonAuction>({
-		queryKey: ["wonAuctions"],
-		queryFn: APIGetWonAuctions,
-	});
+	// const {
+	// 	data: wonAuctions,
+	// 	isLoading: isLoadingWonAuctions,
+	// 	error: wonAuctionsError,
+	// 	refetch: refetchWonAuctions,
+	// } = useQuery<WonAuction>({
+	// 	queryKey: ["wonAuctions"],
+	// 	queryFn: APIGetWonAuctions,
+	// });
 
 	const {
 		data: auction,
@@ -65,8 +66,5 @@ export const useAuctions = ({
 		singleAuctionError,
 		deleteAuction,
 		isDeletingAuction,
-		wonAuctions,
-		isLoadingWonAuctions,
-		wonAuctionsError,
 	};
 };
