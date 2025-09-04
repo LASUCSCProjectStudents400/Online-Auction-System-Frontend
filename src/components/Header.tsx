@@ -11,15 +11,16 @@ import { FaArrowLeft, FaRegBell } from "react-icons/fa6";
 import ProfileDropdown from "./ProfileDropdown";
 import { useUser } from "@/hooks/useUser";
 import WonAuctionsModal from "./WonAuctionsModal";
-import { useAuctions } from "@/hooks/useAuction";
+import { useWonAuctions } from "@/hooks/useWonAuction";
 
 const Header = () => {
+	const pathname = usePathname();
 	const { user } = useUser();
+	const { wonAuctionsCount } = useWonAuctions();
+
 	const [, setIsActive] = React.useState(0);
 	const [showNav, setShowNav] = React.useState(false);
 	const [showWonAuctions, setShowWonAuctions] = React.useState(false);
-	const pathname = usePathname();
-	const { wonAuctions } = useAuctions({});
 
 	const navContent = [
 		{ title: "Home", href: "/" },
@@ -84,9 +85,9 @@ const Header = () => {
 					<div className="relative cursor-pointer" onClick={() => setShowWonAuctions(true)}>
 						<FaRegBell size={20} className="text-primary" />
 
-						{wonAuctions?.data.wonAuctions.length && (
+						{wonAuctionsCount > 0 && (
 							<span className="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-semibold absolute -top-2 -right-2">
-								{wonAuctions?.data.wonAuctions.length}
+								{wonAuctionsCount}
 							</span>
 						)}
 					</div>
