@@ -1,25 +1,28 @@
 "use client";
 
-import CustomLayout from "@/components/CustomLayout";
-import ProtectedRoute from "@/components/ProtectedRoute";
+import Image from "next/image";
+import React from "react";
+import { useForm } from "react-hook-form";
+
 import { useAuctions } from "@/hooks/useAuction";
 import { useOrder } from "@/hooks/useOrder";
 import { useUser } from "@/hooks/useUser";
 import { CreateOrder } from "@/types/order.types";
-import MiniSpinner from "@/ui/MiniSpinner";
 import { currencyFormatter } from "@/utils";
-import React from "react";
-import { useForm } from "react-hook-form";
+
+import ProtectedRoute from "@/components/ProtectedRoute";
+import CustomLayout from "@/components/CustomLayout";
+import MiniSpinner from "@/ui/MiniSpinner";
 
 const CheckoutPage = ({ params }: { params: { id: string } }) => {
 	const { user } = useUser();
 	const userData = user?.data.user;
 
 	const auctionId = params.id;
-	const { auction } = useAuctions({ auctionId });
+	const { auction, isLoadingSingleAuction } = useAuctions({ auctionId });
 	const auctionData = auction?.data.auction;
 
-	const { createOrder, isCreatingOrder, initPayment } = useOrder();
+	const { createOrder, isCreatingOrder } = useOrder();
 
 	const {
 		handleSubmit,
@@ -37,15 +40,8 @@ const CheckoutPage = ({ params }: { params: { id: string } }) => {
 	const deliveryMethod = watch("deliveryMethod");
 
 	const onSubmit = (data: CreateOrder) => {
-		const orderData: CreateOrder = {
-			...data,
-			auctionId,
-		};
-
-		createOrder(orderData);
-		initPayment({ amount: auctionData?.currentPrice as number, email: userData?.email as string });
+		createOrder({ ...data, auctionId });
 	};
-
 	return (
 		<CustomLayout>
 			<ProtectedRoute>
@@ -150,20 +146,42 @@ const CheckoutPage = ({ params }: { params: { id: string } }) => {
 
 						{/* Right: Order Summary */}
 						<div className="w-full h-fit lg:w-1/3 border rounded-lg p-6 shadow-sm bg-gray-50">
-							<h2 className="text-xl font-semibold mb-4">Order Summary</h2>
+							{isLoadingSingleAuction ? (
+								<MiniSpinner />
+							) : (
+								<>
+									<h2 className="text-xl font-semibold mb-4">Order Summary</h2>
 
-							<div className="flex justify-between text-sm mb-5">
-								<p className="text-lg font-medium">{auctionData?.title}</p>
-								<p>{currencyFormatter(auctionData?.currentPrice as number)}</p>
-							</div>
+									<div className="flex flex-col mb-5">
+										<div className="flex items-center gap-4">
+											<Image
+												src={auctionData?.image as string}
+												alt={auctionData?.title as string}
+												width={400}
+												height={300}
+												className="h-14 w-14 rounded-lg"
+											/>
 
-							<button
-								type="submit"
-								className="w-full bg-primary text-white py-3 rounded-md hover:bg-primary-dark font-medium flex items-center justify-center space-x-2"
-							>
-								<span>Proceed to Payment</span>
-								{isCreatingOrder && <MiniSpinner />}
-							</button>
+											<div className="text-lg">
+												<p className="font-medium">{auctionData?.title}</p>
+												<p className="font-medium text-sm">{auctionData?.category.name}</p>
+											</div>
+										</div>
+
+										<p className="self-end my-2 font-semibold text-primary text-lg">
+											{currencyFormatter(auctionData?.currentPrice as number)}
+										</p>
+									</div>
+
+									<button
+										type="submit"
+										className="w-full bg-primary text-white py-3 rounded-md hover:bg-primary-dark font-medium flex items-center justify-center space-x-2"
+									>
+										<span>Proceed to Payment</span>
+										{isCreatingOrder && <MiniSpinner />}
+									</button>
+								</>
+							)}
 						</div>
 					</form>
 				</div>
