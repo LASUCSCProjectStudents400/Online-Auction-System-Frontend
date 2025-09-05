@@ -22,7 +22,7 @@ const CheckoutPage = ({ params }: { params: { id: string } }) => {
 	const { auction, isLoadingSingleAuction } = useAuctions({ auctionId });
 	const auctionData = auction?.data.auction;
 
-	const { createOrder, isCreatingOrder } = useOrder();
+	const { createOrder, isCreatingOrder } = useOrder({});
 
 	const {
 		handleSubmit,
