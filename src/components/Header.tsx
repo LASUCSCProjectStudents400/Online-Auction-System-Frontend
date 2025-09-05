@@ -80,27 +80,38 @@ const Header = () => {
 			)}
 
 			{/* Profile Dropdown */}
-			{user?.data.user && (
-				<div className="flex items-center gap-5">
-					<div className="relative cursor-pointer" onClick={() => setShowWonAuctions(true)}>
-						<FaRegBell size={20} className="text-primary" />
+			<div className="flex items-center gap-3">
+				{user?.data.user && (
+					<div className="flex items-center gap-5">
+						<div className="relative cursor-pointer" onClick={() => setShowWonAuctions(true)}>
+							<FaRegBell size={20} className="text-primary" />
 
-						{wonAuctionsCount > 0 && (
-							<span className="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-semibold absolute -top-2 -right-2">
-								{wonAuctionsCount}
-							</span>
+							{wonAuctionsCount > 0 && (
+								<span className="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-sm font-semibold absolute -top-2 -right-2">
+									{wonAuctionsCount}
+								</span>
+							)}
+						</div>
+
+						{showWonAuctions && (
+							<WonAuctionsModal showWonAuctions={showWonAuctions} setShowWonAuctions={setShowWonAuctions} />
 						)}
-					</div>
 
-					{showWonAuctions && (
-						<WonAuctionsModal showWonAuctions={showWonAuctions} setShowWonAuctions={setShowWonAuctions} />
-					)}
-
-					<div className="hover:text-primary font-semibold">
-						<ProfileDropdown user={user?.data.user} />
+						<div className="hover:text-primary font-semibold">
+							<ProfileDropdown user={user?.data.user} />
+						</div>
 					</div>
-				</div>
-			)}
+				)}
+
+				{/* Menu Icon */}
+				{!showNav && (
+					<HiOutlineMenuAlt3
+						className="sm:hidden cursor-pointer text-primary"
+						size={30}
+						onClick={() => setShowNav(true)}
+					/>
+				)}
+			</div>
 
 			{/* =========== Mobile Menu ============ */}
 			<nav
@@ -143,15 +154,6 @@ const Header = () => {
 					</div>
 				)}
 			</nav>
-
-			{/* Menu Icon */}
-			{!showNav && (
-				<HiOutlineMenuAlt3
-					className="sm:hidden cursor-pointer text-primary"
-					size={30}
-					onClick={() => setShowNav(true)}
-				/>
-			)}
 		</header>
 	);
 };
