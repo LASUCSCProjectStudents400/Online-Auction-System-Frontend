@@ -38,7 +38,7 @@ const WonAuctionsModal = ({
 				)}
 
 				{wonAuctions && wonAuctionsCount > 0 && (
-					<div className="flex flex-col gap-4 py-4">
+					<div className="flex flex-col gap-4 py-4 max-h-[30rem] overflow-y-auto">
 						{wonAuctions.map((auction) => (
 							<div
 								key={auction.id}
