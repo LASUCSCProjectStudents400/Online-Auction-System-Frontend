@@ -1,12 +1,12 @@
-import { APICreateOrder, APIInitializePayment } from "@/http";
+import { APICreateOrder, APIInitializePayment, APIVerifyPayment } from "@/http";
 import { PaymentResponse } from "@/types/payment.types";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useUser } from "./useUser";
 
-export const useOrder = () => {
+export const useOrder = ({ reference }: { reference?: string }) => {
 	const router = useRouter();
 	const { user } = useUser();
 	const userData = user?.data.user;
@@ -52,5 +52,11 @@ export const useOrder = () => {
 		},
 	});
 
-	return { createOrder, isCreatingOrder, initPayment, isInitializingPayment };
+	const { data: verifyPayment } = useQuery<PaymentResponse>({
+		queryKey: ["verifyPayment"],
+		queryFn: () => APIVerifyPayment(reference as string),
+		enabled: !!reference, // Only run this query if reference is provided
+	});
+
+	return { createOrder, isCreatingOrder, initPayment, isInitializingPayment, verifyPayment };
 };
