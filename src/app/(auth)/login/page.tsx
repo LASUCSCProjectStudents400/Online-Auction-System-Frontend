@@ -113,6 +113,13 @@ const LoginPage = ({ searchParams }: { searchParams: { redirect?: string } }) =>
 						<span>Login</span>
 						{isLoggingIn && <MiniSpinner />}
 					</button>
+
+					<p className="mb-8 text-gray-600">
+						Are you a seller?{" "}
+						<Link href="/seller/login" className="text-black hover:underline font-semibold">
+							Login here
+						</Link>
+					</p>
 				</form>
 			</div>
 		</AuthLayout>
