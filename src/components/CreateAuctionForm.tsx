@@ -43,7 +43,7 @@ const CreateAuctionForm = () => {
 		mutationFn: APICreateAuction,
 		onSuccess: () => {
 			toast.success("Auction created successfully");
-			router.push("/auctions");
+			router.push("/seller/auctions");
 			reset();
 		},
 		onError: (err: AxiosError) => {
