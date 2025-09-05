@@ -9,7 +9,7 @@ const YourAuctions = () => {
 	const { auctions, isLoadingAuctions } = useAuctions({});
 
 	return (
-		<div className="lg:px-20 md:px-10 px-5 pt-10 pb-10">
+		<div className="px-5 pt-10 pb-10">
 			<div className="mb-8">
 				<h1 className="text-4xl font-bold mb-2">Your Auctions</h1>
 				<p className="text-gray-600">Manage and monitor all your auction listings</p>
