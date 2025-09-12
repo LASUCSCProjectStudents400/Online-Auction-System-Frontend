@@ -4,9 +4,12 @@ import React from "react";
 import { useAuctions } from "@/hooks/useAuction";
 import AuctionCard from "@/components/AuctionCard";
 import AuctionCardSkeleton from "@/components/AuctionCardSkeleton";
+import { useUser } from "@/hooks/useUser";
 
 const YourAuctions = () => {
-	const { auctions, isLoadingAuctions } = useAuctions({});
+	const { user } = useUser();
+	const sellerId = user?.data.user.id || "";
+	const { auctions, isLoadingAuctions } = useAuctions({ sellerId });
 
 	return (
 		<div className="px-5 pt-10 pb-10">
