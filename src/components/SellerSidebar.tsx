@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaHome, FaBox, FaGavel, FaPlus, FaBars, FaTimes } from "react-icons/fa";
+import { FaHome, FaBox, FaPlus, FaBars, FaTimes } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import Logo from "./Logo";
 
 const navItems = [
 	{ href: "/seller", label: "Dashboard", icon: <FaHome /> },
 	{ href: "/seller/auctions", label: "Your Auctions", icon: <FaBox /> },
-	{ href: "/seller/bids", label: "Recent Bids", icon: <FaGavel /> },
+	// { href: "/seller/bids", label: "Recent Bids", icon: <FaGavel /> },
 	{ href: "/seller/create-auction", label: "Create Auction", icon: <FaPlus /> },
 ];
 
