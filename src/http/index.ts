@@ -49,6 +49,7 @@ export const APIPlaceBid = async (auctionId: string, amount: number) =>
 export const APIGetBidHistoryByAuctionId = async (auctionId: string) =>
 	await $http.get(`/v1/bids/history/${auctionId}`).then((res) => res.data);
 export const APIGetBidHistory = async () => await $http.get("/v1/bids/history").then((res) => res.data);
+export const APIGetAllBids = async () => await $http.get("/v1/bids").then((res) => res.data);
 
 // Categories
 export const APIGetCategories = async () => await $http.get("/v1/categories").then((res) => res.data);
