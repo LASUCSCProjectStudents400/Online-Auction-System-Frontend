@@ -17,6 +17,11 @@ export const formatDate = (date: string) => {
 	return new Date(date).toLocaleDateString("en-US", options);
 };
 
+export const formatDateToISO = (date: string) => {
+	const d = new Date(date);
+	return d.toISOString().split("T")[0];
+};
+
 export const getFirstLetter = (name: string) => {
 	return name
 		.split(" ")
