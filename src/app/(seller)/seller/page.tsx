@@ -42,7 +42,6 @@ const SellerDashboard = () => {
 					<div key={index} className="bg-white p-4 lg:p-6 rounded-xl border border-gray-100 shadow-sm">
 						<div className="flex items-center justify-between mb-4">
 							<div className="text-primary">{stat.icon}</div>
-							<div className="text-xs font-medium text-gray-500">Last 30 days</div>
 						</div>
 						<h3 className="text-xl lg:text-2xl font-bold mb-1">{stat.value}</h3>
 						<p className="text-gray-600 text-xs lg:text-sm">{stat.title}</p>
