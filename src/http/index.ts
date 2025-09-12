@@ -20,6 +20,11 @@ export const APIVerifyEmail = async (token: string) =>
 	await $http.get(`/v1/users/verifyEmail/${token}`).then((res) => res.data);
 export const APIGetWonAuctions = async () => await $http.get("/v1/users/wonAuctions").then((res) => res.data);
 
+// Users
+export const APIGetAllUsers = async () => await $http.get("/v1/users").then((res) => res.data);
+export const APIDeleteUser = async (userId: string) =>
+	await $http.delete(`/v1/users/${userId}`).then((res) => res.data);
+
 // Auctions
 export const APIGetAuctions = async (categoryName?: string, sellerId?: string) => {
 	const queryParams = new URLSearchParams();
@@ -47,6 +52,10 @@ export const APIGetBidHistory = async () => await $http.get("/v1/bids/history").
 
 // Categories
 export const APIGetCategories = async () => await $http.get("/v1/categories").then((res) => res.data);
+export const APICreateCategory = async (data: { name: string }) =>
+	await $http.post("/v1/categories/create", data).then((res) => res.data);
+export const APIDeleteCategory = async (categoryId: string) =>
+	await $http.delete(`/v1/categories/${categoryId}`).then((res) => res.data);
 
 // Orders
 export const APICreateOrder = async (data: CreateOrder) => await $http.post("/v1/orders", data).then((res) => res.data);
