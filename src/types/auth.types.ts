@@ -14,6 +14,8 @@ export interface User {
 
 export type UserResponse = ApiResponse<{ user: User }>;
 
+export type UsersResponse = ApiResponse<{ users: User[] }>;
+
 export interface Login {
 	email: string;
 	password: string;
